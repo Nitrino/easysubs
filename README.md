@@ -43,6 +43,12 @@ the subtitles anywhere.
 - [KinoPub](https://kino.watch) (kino.watch, kinopub.net, kinopub.cc)
 - [InOriginal](https://inoriginal.online)
 - [Jellyfin](https://jellyfin.org): open your server's player and press **Enable on this site** in the extension's popup
+- [Prime Video](https://www.primevideo.com)\*
+- [Udemy](https://www.udemy.com)\*
+- [Plex](https://app.plex.tv)\*
+- [Kinopoisk](https://hd.kinopoisk.ru)\*
+
+\* The extension has integrations for these services, but they are turned off in the current version.
 
 To watch on a streaming service you need your own subscription to it. More services will be added at the request of
 users.
