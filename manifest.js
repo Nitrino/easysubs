@@ -16,7 +16,6 @@ const MATCHES = [
   "https://www.amazon.de/Amazon-Video/*",
   "https://www.primevideo.com/*",
   "https://www.amazon.de/*/video/*",
-  "https://inoriginal.online/*",
 ];
 
 /**

@@ -41,7 +41,6 @@ the subtitles anywhere.
 - [Netflix](https://www.netflix.com)
 - [Coursera](https://www.coursera.org)
 - [KinoPub](https://kino.watch) (kino.watch, kinopub.net, kinopub.cc)
-- [InOriginal](https://inoriginal.online)
 - [Jellyfin](https://jellyfin.org): open your server's player and press **Enable on this site** in the extension's popup
 - [Prime Video](https://www.primevideo.com)\*
 - [Udemy](https://www.udemy.com)\*

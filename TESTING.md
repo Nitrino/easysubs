@@ -100,8 +100,8 @@ a comment on the cause. When the bug is fixed, `it.fails` starts failing: turn i
 - Unit: each source's requests and answers (OpenSubtitles with its limit and sign-in, the Stremio mirror, Addic7ed
   through Gestdown, SubDL, SubSource, Jimaku, Cinemeta), the mirror standing in for OpenSubtitles, ranking (the
   service's own release, the last release group), ZIPs, ASS and old code pages, cleaning ads and sound descriptions,
-  Auto-sync (shift, 25 fps, too few lines), the file cache and the videos remembered, the services' titles (Netflix,
-  InOriginal), the picker's Found online group, the model: searching for the title playing, loading on either line,
+  Auto-sync (shift, 25 fps, too few lines), the file cache and the videos remembered, the services' titles
+  (Netflix), the picker's Found online group, the model: searching for the title playing, loading on either line,
   Auto-sync on load, Undo and the shift, the service's track not replacing a found main line, removing, a file the
   user opened, the download count and the mirror after it, signing in and renewing the token, another visit of the
   video, the next episode (Ask, Load, Off)
