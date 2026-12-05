@@ -22,7 +22,6 @@ import { useClickOutside } from "@src/hooks/useClickOutside";
 import { usePortalTarget } from "@src/hooks/usePortalTarget";
 import { useUnit } from "effector-react";
 import { $activeSettingsTab, activeSettingsTabChanged } from "@src/models/settings";
-// import { EnableNetflixOnFlight } from "./EnableNetflixOnFlight";
 import { EnableAutoStop } from "./EnableAutoStop";
 import { SpokenWord } from "./SpokenWord";
 import { JellyfinSubTrack } from "./JellyfinSubTrack";
@@ -46,8 +45,13 @@ import {
 } from "./SecondarySubs";
 
 // Tab ids are saved, so a new tab takes the next id wherever it's shown
+const GENERAL_TAB = 0;
+const SUBTITLES_TAB = 1;
 const SECOND_LINE_TAB = 3;
 const WORDS_TAB = 4;
+// The Experiments tab had id 2: its rows moved to General (pause on hover) and Subtitles (the spoken-word highlight),
+// so a panel saved on it opens on Subtitles
+const RETIRED_EXPERIMENTS_TAB = 2;
 
 interface TabProps {
   isActive: boolean;
@@ -87,6 +91,7 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
     $savedWordsOpen,
     $levelSetupOpen,
   ]);
+  const activeTab = activeSettingsTab === RETIRED_EXPERIMENTS_TAB ? SUBTITLES_TAB : activeSettingsTab;
   const sheet = foundSheet || downloadsOpen || savedWordsOpen || levelSetupOpen;
   const contentRef = useRef<HTMLDivElement>(null);
 
@@ -114,25 +119,25 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
             <div className="es-settings-content__menu">
               <div className="es-settings-content__menu__items">
                 <Tab
-                  isActive={activeSettingsTab === 0}
-                  tabId={0}
+                  isActive={activeTab === GENERAL_TAB}
+                  tabId={GENERAL_TAB}
                   onClick={() => {
-                    handleActiveSettingsTabChanged(0);
+                    handleActiveSettingsTabChanged(GENERAL_TAB);
                   }}
                 >
                   General
                 </Tab>
                 <Tab
-                  isActive={activeSettingsTab === 1}
-                  tabId={1}
+                  isActive={activeTab === SUBTITLES_TAB}
+                  tabId={SUBTITLES_TAB}
                   onClick={() => {
-                    handleActiveSettingsTabChanged(1);
+                    handleActiveSettingsTabChanged(SUBTITLES_TAB);
                   }}
                 >
                   Subtitles
                 </Tab>
                 <Tab
-                  isActive={activeSettingsTab === SECOND_LINE_TAB}
+                  isActive={activeTab === SECOND_LINE_TAB}
                   tabId={SECOND_LINE_TAB}
                   onClick={() => {
                     handleActiveSettingsTabChanged(SECOND_LINE_TAB);
@@ -141,7 +146,7 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                   Second line
                 </Tab>
                 <Tab
-                  isActive={activeSettingsTab === WORDS_TAB}
+                  isActive={activeTab === WORDS_TAB}
                   tabId={WORDS_TAB}
                   onClick={() => {
                     handleActiveSettingsTabChanged(WORDS_TAB);
@@ -149,28 +154,22 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                 >
                   Words
                 </Tab>
-                <Tab
-                  isActive={activeSettingsTab === 2}
-                  tabId={2}
-                  onClick={() => {
-                    handleActiveSettingsTabChanged(2);
-                  }}
-                >
-                  Experiments
-                </Tab>
               </div>
               <button className="es-settings-content__close" aria-label="Close" onClick={() => onClose()}>
                 <CloseIcon />
               </button>
             </div>
             <div className="es-settings-content__main">
-              {activeSettingsTab === 0 && (
+              {activeTab === GENERAL_TAB && (
                 <>
                   <div className="es-settings-content__item">
                     <EnableToggle />
                   </div>
                   <div className="es-settings-content__item">
                     <AutoPauseBySubs />
+                  </div>
+                  <div className="es-settings-content__item">
+                    <EnableAutoStop />
                   </div>
                   <div className="es-settings-content__item">
                     <EnableProgressBar />
@@ -202,7 +201,7 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                   </div>
                 </>
               )}
-              {activeSettingsTab === 1 && (
+              {activeTab === SUBTITLES_TAB && (
                 <>
                   <div className="es-settings-content__item">
                     <SubsFontSize />
@@ -224,9 +223,10 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                   <div className="es-settings-content__item">
                     <SubsSource />
                   </div>
+                  <SpokenWord />
                 </>
               )}
-              {activeSettingsTab === SECOND_LINE_TAB && (
+              {activeTab === SECOND_LINE_TAB && (
                 <>
                   <div className="es-settings-content__item">
                     <SecondarySubsLanguage />
@@ -251,18 +251,7 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                   </div>
                 </>
               )}
-              {activeSettingsTab === WORDS_TAB && <WordsTab />}
-              {activeSettingsTab === 2 && (
-                <>
-                  {/* <div className="es-settings-content__item">
-              <EnableNetflixOnFlight />
-            </div> */}
-                  <div className="es-settings-content__item">
-                    <EnableAutoStop />
-                  </div>
-                  <SpokenWord />
-                </>
-              )}
+              {activeTab === WORDS_TAB && <WordsTab />}
             </div>
           </>
         )}

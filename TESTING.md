@@ -158,7 +158,7 @@ a machine translation.
 - Unit: defaults, services, size, background opacity limits, API key dialogs, the `es-*` page classes, saving to
   `chrome.storage` under the settings' names and moving the ones v3.1.3 saved under unit ids
 - E2E: turning EasySubs and the progress bar off, size and services after a reload, settings saved by v3.1.3, background and opacity, delay,
-  auto pause, auto stop, pause while hovering and resume after, closing on a click outside
+  auto pause, pause on hover off, pausing while hovering and resuming after, a panel saved on the old Experiments tab, closing on a click outside
 
 **Streaming services**
 

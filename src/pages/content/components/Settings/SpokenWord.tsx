@@ -24,8 +24,8 @@ import type { TSpeechDetector, TSpokenWordAudio, TSpokenWordSource } from "@src/
 import { Select } from "../ui/Select";
 import { Toggle } from "../ui/Toggle";
 
-// The spoken-word experiment in the Experiments tab: highlighting the word being said, with every source of word
-// times to pick from and compare (src/models/spokenWord)
+// The spoken-word experiment at the end of the Subtitles tab: highlighting the word being said, with every source of
+// word times to pick from and compare (src/models/spokenWord). Tagged Experimental, as it's still being tried out
 
 const SOURCE_OPTIONS: { label: string; value: TSpokenWordSource }[] = [
   { label: "Best available", value: "auto" },
@@ -76,7 +76,16 @@ export const SpokenWord: FC = () => {
 
   return (
     <>
-      <Row title="Highlight spoken word">
+      <Row
+        title={
+          <span className="es-settings-content__title-with-tag">
+            Highlight spoken word
+            <span className="es-tag es-tag--experimental" title="Still being tried out: it may change or go away">
+              Experimental
+            </span>
+          </span>
+        }
+      >
         <Toggle isEnabled={enabled} onChange={onEnabled} />
       </Row>
       {enabled && (

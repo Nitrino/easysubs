@@ -212,7 +212,7 @@ export const $foundSubsByVideo = createSetting<Record<string, TFoundVideo>>("fou
 export const $foundSubsShows = createSetting<Record<string, TFoundShow>>("foundSubsShows", {});
 
 // Highlighting the word being said (src/models/spokenWord), an experiment comparing where word times come from.
-// Off until it's turned on in the Experiments tab.
+// Off until it's turned on at the end of the Subtitles tab, where it's tagged Experimental.
 export const $spokenWordEnabled = createSetting("spokenWordEnabled", false);
 export const spokenWordEnabledChanged = createEvent<boolean>();
 // "auto" takes the most precise source that has times for the cue
