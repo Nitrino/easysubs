@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import Youtube, { youtubeTracks, type YoutubeTrackList } from "./youtube";
 import { netflixTitleFromPage, netflixTrack } from "./netflix";
-import { inoriginalTitle } from "./inoriginal";
 import Coursera from "./coursera";
 import KinoPub from "./kinopub";
 import { json, stubFetch } from "@root/test/fetch";
@@ -159,21 +158,5 @@ describe("titles", () => {
       type: "movie",
     });
     expect(netflixTitleFromPage(page("<div></div>"))).toBeNull();
-  });
-
-  it("reads InOriginal's subtitle paths", () => {
-    expect(inoriginalTitle("/../../uploads/subtitles/series/new-girl-2011/s1/e1/eng.vtt")).toEqual({
-      title: "New Girl",
-      type: "episode",
-      year: 2011,
-      season: 1,
-      episode: 1,
-    });
-    expect(inoriginalTitle("/uploads/subtitles/films/the-matrix-1999/eng.vtt")).toEqual({
-      title: "The Matrix",
-      type: "movie",
-      year: 1999,
-    });
-    expect(inoriginalTitle("/somewhere/else.vtt")).toBeNull();
   });
 });

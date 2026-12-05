@@ -9,7 +9,6 @@ import ServiceStub from "@src/streamings/serviceStub";
 // import Udemy from "@src/streamings/udemy";
 // import Kinopoisk from "@src/streamings/kinopoisk";
 // import Amazon from "@src/streamings/amazon";
-import Inoriginal from "@src/streamings/inoriginal";
 import Jellyfin from "@src/streamings/jellyfin";
 
 export const getCurrentService = (): Service => {
@@ -53,9 +52,6 @@ export const getCurrentService = (): Service => {
     return new Coursera();
   }
 
-  if (window.location.host === "inoriginal.online") {
-    return new Inoriginal();
-  }
   // if (
   //   titleContent?.includes("Prime Video") ||
   //   window.location.host.includes("amazon") ||

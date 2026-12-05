@@ -23,7 +23,6 @@ export type TSecondaryOptionGroup = { label: string; options: TSecondaryOption[]
 const SERVICE_TITLES: Record<string, string> = {
   amazon: "Prime Video",
   coursera: "Coursera",
-  inoriginal: "InOriginal",
   jellyfin: "Jellyfin",
   kinopoisk: "Kinopoisk",
   kinopub: "KinoPub",

@@ -70,9 +70,9 @@ Each streaming service implements the `Service` interface defined in `src/stream
 - `isOnFlight()` - Check if service is live/streaming
 - `init()` - Initialize service-specific functionality
 - `getSubsTracks()` (optional) - The video's other subtitle tracks that `getSubs()` can load, for the second line. Services that read lines off the page (Amazon, Kinopoisk, Plex, Udemy, Netflix on-flight) don't have it
-- `getVideoKey()` (optional) - The video playing where the page's address doesn't change between videos (Jellyfin's item id, InOriginal's episode id), for what's remembered per video (`src/utils/videoKey.ts`)
+- `getVideoKey()` (optional) - The video playing where the page's address doesn't change between videos (Jellyfin's item id), for what's remembered per video (`src/utils/videoKey.ts`)
 - `adjustCaptions()` (optional) - Moves found subtitle files the way the service moves its own tracks (Netflix's ad breaks)
-- `getTitle()` (optional) - What's playing (title, year, season and episode, IMDb id when known), for the search for subtitles online. Netflix (its player state through `public/assets/js/netflix.js`, else the title over the player), InOriginal (the subtitle paths), Jellyfin (its item API) and the playground have it
+- `getTitle()` (optional) - What's playing (title, year, season and episode, IMDb id when known), for the search for subtitles online. Netflix (its player state through `public/assets/js/netflix.js`, else the title over the player), Jellyfin (its item API) and the playground have it
 
 ### Second Subtitle Line
 
