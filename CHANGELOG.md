@@ -1,5 +1,31 @@
 # Changelog
 
+## v4.0.0 (05.12.2026)
+
+The biggest update since the rewrite: EasySubs now makes subtitles, keeps your words and translates on your device.
+
+### Enhancements
+
+- AI subtitles: Whisper makes subtitles from the video's audio on your device for videos without them
+- Saved words: mark words known or learning, color them in the subtitles, see how much of an episode you know, review words as flashcards, export and import CSV
+- Second subtitle line under, above or on top of the original, from the video's own tracks or translated two minutes ahead; blur until hover, hold R to peek, V to toggle
+- Find subtitles online (OpenSubtitles, Addic7ed, SubDL, SubSource, Jimaku) with auto-sync, or drop your own file on the player
+- On-device translation: Wiktionary dictionaries, Bergamot (Firefox Translations), Chrome's built-in translator and your own Ollama model; a Downloaded sheet shows what's kept and frees space
+- Phrasal verbs, idioms and German and Dutch separable verbs are found as one unit in 8 languages
+- Shift+click words of a line to translate them together
+- Transcript sidebar with every line in both languages, click to jump, search (Shift+T)
+- Anki cards with the line, its translation, the video frame, the line's audio and the source
+- A new look, with meanings grouped by part of speech in the word popover
+- Shift the subtitle delay with G and H
+- Pronunciation from Google, Youdao, Wiktionary or ChatGPT
+- Jellyfin support (thanks to rkdx7)
+- Experimental: the spoken word lights up in the subtitles
+
+### Bugs
+
+- Fix Netflix subtitles loading (thanks to svehr)
+- An inflected form shows its own transcription, not its dictionary form's
+
 ## v3.1.3 (08.07.2026)
 
 ### Bugs
