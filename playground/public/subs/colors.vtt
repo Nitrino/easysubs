@@ -1,0 +1,72 @@
+WEBVTT
+
+00:00:01.000 --> 00:00:03.500
+<c.lime>Hello</c> there! Are you <c.red>ready</c> to go?
+
+00:00:04.000 --> 00:00:06.800
+<c.cyan>Almost. I just need to pick up my keys.</c>
+
+00:00:07.200 --> 00:00:10.000
+<c.yellow>Hold on, the train leaves at 7:45, right?</c>
+
+00:00:10.500 --> 00:00:13.500
+<c.yellow>- Right.</c>
+<c.cyan>- Then we should set off now.</c>
+
+00:00:14.000 --> 00:00:17.000
+<i><c.magenta>She always says that,</c> and we're never late.</i>
+
+00:00:17.500 --> 00:00:20.500
+<c.cyan>Did you turn off the lights in the kitchen?</c>
+
+00:00:21.000 --> 00:00:24.000
+<c.yellow>Yes.</c> And I asked <c.magenta>Sam</c> to <c.cyan>look after</c> the cat.
+
+00:00:24.500 --> 00:00:28.000
+<c.black>What if we run out of time</c>
+at the <c.red>station?</c>
+
+00:00:28.500 --> 00:00:31.500
+<c.yellow>We won't. Don't give up before we even start.</c>
+
+00:00:32.000 --> 00:00:35.000
+<c.cyan>I still can't figure out how to read this ticket.</c>
+
+00:00:35.500 --> 00:00:38.500
+<c.yellow>Platform four, carriage "B", seat 12.</c>
+
+00:00:39.000 --> 00:00:42.500
+<c.cyan>Let's find out where the café is first.</c>
+
+00:00:43.000 --> 00:00:46.000
+<c.yellow>Coffee sounds perfect. I barely slept.</c>
+
+00:00:46.500 --> 00:00:50.000
+<c.cyan>You should get up earlier, not later!</c>
+
+00:00:50.500 --> 00:00:54.000
+<c.yellow><b>Next train:</b> 7:45 to the coast.</c>
+
+00:00:54.500 --> 00:00:58.000
+<c.cyan>We'll come back on Sunday evening, I promise.</c>
+
+00:00:58.500 --> 00:01:02.000
+<c.yellow>Can we put off the museum until tomorrow?</c>
+
+00:01:02.500 --> 00:01:06.000
+<c.cyan>Sure. Today is for the sea, the sun and nothing else.</c>
+
+00:01:06.500 --> 00:01:10.000
+<c.yellow>Look! The train is already here.</c>
+
+00:01:10.500 --> 00:01:14.000
+<c.cyan>Quick, grab your bag. Let's go!</c>
+
+00:01:15.000 --> 00:01:19.000
+<c.yellow>This is a very long subtitle line to check how the overlay wraps text when somebody talks for a while.</c>
+
+00:01:20.000 --> 00:01:24.000
+<c.cyan>Finally. Window seats, as promised.</c>
+
+00:01:25.000 --> 00:01:29.000
+<c.yellow>Wake me up when we see the sea.</c>

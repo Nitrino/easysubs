@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { inertElement, textToTaggedWords, textToWords } from "./textToWords";
+import { fileColor, inertElement, textToTaggedWords, textToWords } from "./textToWords";
 
 describe("textToWords", () => {
   it("splits text on spaces and keeps punctuation", () => {
@@ -42,5 +42,38 @@ describe("markup of strangers' files", () => {
     expect(inertElement().ownerDocument).not.toBe(document);
     expect(inertElement().ownerDocument.defaultView).toBeNull();
     expect(ran).not.toHaveBeenCalled();
+  });
+});
+
+describe("colors of the subtitle file", () => {
+  it("come from SRT's <font color> for the words inside it", () => {
+    expect(textToTaggedWords('<font color="#00ff00">What\'s</font> going on?')).toEqual([
+      { text: "What's", tag: "span", color: "#00ff00" },
+      { text: "going", tag: "span" },
+      { text: "on?", tag: "span" },
+    ]);
+  });
+
+  it("keep the style tag inside or outside the color", () => {
+    expect(textToTaggedWords("<i><font color=yellow>Run</font></i> <font color=#F0F><b>now</b></font>")).toEqual([
+      { text: "Run", tag: "i", color: "yellow" },
+      { text: "now", tag: "b", color: "#ff00ff" },
+    ]);
+  });
+
+  it("come from WebVTT's color classes, and YouTube's timed <c> stays plain", () => {
+    expect(textToTaggedWords("<c.magenta.bg_black>Look</c> <00:00:01.500><c> out</c>")).toEqual([
+      { text: "Look", tag: "span", color: "#ff00ff" },
+      { text: "out", tag: "span" },
+    ]);
+  });
+
+  it("take only what is a color, and not ones too dark to read", () => {
+    expect(fileColor("00FF00")).toBe("#00ff00");
+    expect(fileColor("Orange")).toBe("orange");
+    expect(fileColor("red; background: url(x)")).toBeUndefined();
+    expect(fileColor("black")).toBeUndefined();
+    expect(fileColor("#101010")).toBeUndefined();
+    expect(fileColor(null)).toBeUndefined();
   });
 });

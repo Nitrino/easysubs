@@ -157,6 +157,12 @@
       cursor: pointer;
     }
 
+    // The color the subtitle file gives the word (<font color>, <c.yellow>). Before every color of EasySubs, which win
+    // over it: hovered, learning, expression, picked and spoken words
+    &-colored {
+      color: var(--es-file-color);
+    }
+
     // What the user knows (src/models/words): words they learn in orange, new ones underlined; known ones as they are.
     // Before the hovered, expression and spoken colors, which win over them
     &-learning {

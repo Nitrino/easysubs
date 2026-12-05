@@ -205,7 +205,8 @@ const SubItem: FC<TSubItemProps> = ({ sub, subItem, index, spoken, status }) => 
       <pre
         onMouseEnter={handleOnMouseEnter}
         onMouseLeave={handleOnMouseLeave}
-        className={`es-sub-item ${subItem.tag} ${inExpression ? "es-sub-item-highlighted" : ""} ${selected ? "es-sub-item-selected" : ""} ${spoken ? "es-sub-item-spoken" : ""} ${status ? `es-sub-item-${status}` : ""}`}
+        className={`es-sub-item ${subItem.tag} ${subItem.color ? "es-sub-item-colored" : ""} ${inExpression ? "es-sub-item-highlighted" : ""} ${selected ? "es-sub-item-selected" : ""} ${spoken ? "es-sub-item-spoken" : ""} ${status ? `es-sub-item-${status}` : ""}`}
+        style={subItem.color ? ({ "--es-file-color": subItem.color } as React.CSSProperties) : undefined}
         onMouseDown={handleMouseDown}
         onClick={handleClick}
       >

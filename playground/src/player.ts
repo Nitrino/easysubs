@@ -15,6 +15,10 @@ export const SAMPLE_VIDEO: VideoSource = {
   tracks: [
     { id: "en", label: "English", url: "/subs/en.srt", language: "en" },
     { id: "es", label: "Español", url: "/subs/es.srt", language: "es" },
+    // The English lines with the colors files give them (<font color>, WebVTT's <c.yellow>); no language, so the
+    // second line doesn't offer them
+    { id: "colors-srt", label: "English · colors (SRT)", url: "/subs/colors.srt" },
+    { id: "colors-vtt", label: "English · colors (WebVTT)", url: "/subs/colors.vtt" },
   ],
 };
 
