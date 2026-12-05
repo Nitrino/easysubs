@@ -289,6 +289,14 @@
     display: none;
   }
 
+  // The player's elements sit in the page's stacking context: over the rewind/play/forward buttons
+  // (#desktopCenterControls, z-index 20), which would cover a word's popover; below the player's own
+  // chapters and settings popups (30), its toast (40) and gesture indicator (45)
+  #es,
+  #es-top {
+    z-index: 25;
+  }
+
   #es {
     bottom: 130px;
 
