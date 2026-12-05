@@ -1,0 +1,93 @@
+1
+00:00:01,000 --> 00:00:03,500
+<font color="#00ff00">Hello</font> there! Are you <font color="red">ready</font> to go?
+
+2
+00:00:04,000 --> 00:00:06,800
+<font color="#00ffff">Almost. I just need to pick up my keys.</font>
+
+3
+00:00:07,200 --> 00:00:10,000
+<font color="#ffff00">Hold on, the train leaves at 7:45, right?</font>
+
+4
+00:00:10,500 --> 00:00:13,500
+<font color="#ffff00">- Right.</font>
+<font color="00ffff">- Then we should set off now.</font>
+
+5
+00:00:14,000 --> 00:00:17,000
+<i><font color="magenta">She always says that,</font> and we're never late.</i>
+
+6
+00:00:17,500 --> 00:00:20,500
+<font color="#00ffff">Did you turn off the lights in the kitchen?</font>
+
+7
+00:00:21,000 --> 00:00:24,000
+<font color="#ffff00">Yes.</font> And I asked <font color="#ff00ff">Sam</font> to <font color="#00ffff">look after</font> the cat.
+
+8
+00:00:24,500 --> 00:00:28,000
+<font color="#000000">What if we run out of time</font>
+at the <font color="#ff0000">station?</font>
+
+9
+00:00:28,500 --> 00:00:31,500
+<font color="#ffff00">We won't. Don't give up before we even start.</font>
+
+10
+00:00:32,000 --> 00:00:35,000
+<font color="#00ffff">I still can't figure out how to read this ticket.</font>
+
+11
+00:00:35,500 --> 00:00:38,500
+<font color="#ffff00">Platform four, carriage "B", seat 12.</font>
+
+12
+00:00:39,000 --> 00:00:42,500
+<font color="#00ffff">Let's find out where the café is first.</font>
+
+13
+00:00:43,000 --> 00:00:46,000
+<font color="#ffff00">Coffee sounds perfect. I barely slept.</font>
+
+14
+00:00:46,500 --> 00:00:50,000
+<font color="#00ffff">You should get up earlier, not later!</font>
+
+15
+00:00:50,500 --> 00:00:54,000
+<font color="#ffff00"><b>Next train:</b> 7:45 to the coast.</font>
+
+16
+00:00:54,500 --> 00:00:58,000
+<font color="#00ffff">We'll come back on Sunday evening, I promise.</font>
+
+17
+00:00:58,500 --> 00:01:02,000
+<font color="#ffff00">Can we put off the museum until tomorrow?</font>
+
+18
+00:01:02,500 --> 00:01:06,000
+<font color="#00ffff">Sure. Today is for the sea, the sun and nothing else.</font>
+
+19
+00:01:06,500 --> 00:01:10,000
+<font color="#ffff00">Look! The train is already here.</font>
+
+20
+00:01:10,500 --> 00:01:14,000
+<font color="#00ffff">Quick, grab your bag. Let's go!</font>
+
+21
+00:01:15,000 --> 00:01:19,000
+<font color="#ffff00">This is a very long subtitle line to check how the overlay wraps text when somebody talks for a while.</font>
+
+22
+00:01:20,000 --> 00:01:24,000
+<font color="#00ffff">Finally. Window seats, as promised.</font>
+
+23
+00:01:25,000 --> 00:01:29,000
+<font color="#ffff00">Wake me up when we see the sea.</font>
