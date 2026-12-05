@@ -10,7 +10,7 @@ const KARAOKE = `WEBVTT
 test.describe("spoken word", () => {
   test.beforeEach(async ({ playground }) => {
     await playground.open();
-    await playground.changeSettings("Experiments", async () => {
+    await playground.changeSettings("Subtitles", async () => {
       await playground.settingsRow("Highlight spoken word").locator(".es-switch").click();
     });
   });
@@ -39,7 +39,7 @@ test.describe("spoken word", () => {
   });
 
   test("shows every source's times for the line to compare them", async ({ playground, page }) => {
-    await playground.changeSettings("Experiments", async () => {
+    await playground.changeSettings("Subtitles", async () => {
       await playground.settingsRow("Compare sources").locator(".es-switch").click();
     });
     await playground.loadSubtitles(KARAOKE, "karaoke.vtt");
@@ -55,7 +55,7 @@ test.describe("spoken word", () => {
   });
 
   test("leaves the line unlit when the picked source has no times", async ({ playground, page }) => {
-    await playground.changeSettings("Experiments", async () => {
+    await playground.changeSettings("Subtitles", async () => {
       await playground.choose("Word times", "Yandex");
     });
     await playground.seek(4.2);

@@ -23,6 +23,24 @@ test.describe("settings saved by v3.1.3", () => {
   });
 });
 
+test.describe("settings saved on the Experiments tab", () => {
+  test("open on Subtitles, where the spoken-word highlight went", async ({ playground, page }) => {
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem("seeded")) return;
+      sessionStorage.setItem("seeded", "1");
+      localStorage.setItem("easysubs-playground:persist:activeSettingsTab", JSON.stringify("2"));
+    });
+    await playground.open();
+
+    await playground.openSettings();
+
+    const tabs = playground.settingsPanel.locator(".es-settings-content__menu__item");
+    await expect(tabs).toHaveText(["General", "Subtitles", "Second line", "Words"]);
+    await expect(playground.settingsPanel.locator(".es-settings-content__menu__item--active")).toHaveText("Subtitles");
+    await expect(playground.settingsRow("Highlight spoken word")).toContainText("Experimental");
+  });
+});
+
 test.describe("settings", () => {
   test.beforeEach(async ({ playground }) => {
     await playground.open();
@@ -111,15 +129,13 @@ test.describe("settings", () => {
     await playground.choose("Learning service", "Anki");
     await playground.choose("Translation service", "Yandex Translate");
     await playground.choose("Pronunciation", "Wiktionary");
-    await playground.settingsPanel.locator(".es-settings-content__menu__item", { hasText: "Experiments" }).click();
+    await playground.settingsPanel.locator(".es-settings-content__menu__item", { hasText: "Words" }).click();
 
     await page.reload();
     await expect(playground.settingsButton).toBeVisible();
     await playground.openSettings();
 
-    await expect(playground.settingsPanel.locator(".es-settings-content__menu__item--active")).toHaveText(
-      "Experiments",
-    );
+    await expect(playground.settingsPanel.locator(".es-settings-content__menu__item--active")).toHaveText("Words");
     await playground.settingsPanel.locator(".es-settings-content__menu__item", { hasText: "General" }).click();
     await expect(playground.settingsRow("Learning service")).toContainText("Anki");
     await expect(playground.settingsRow("Translation service")).toContainText("Yandex Translate");

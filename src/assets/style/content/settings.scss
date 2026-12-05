@@ -384,6 +384,19 @@
     background: rgba(255, 255, 255, 0.1);
     color: var(--es-secondary);
   }
+
+  // A setting that's still being tried out (the spoken-word highlight)
+  &--experimental {
+    background: rgba(191, 90, 242, 0.18);
+    color: #bf5af2;
+  }
+}
+
+// A row's title with a tag after it
+.es-settings-content__title-with-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 // An option of the second line's language menu: name, hint, tag on the right

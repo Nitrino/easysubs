@@ -9,7 +9,7 @@ import { estimateFromOnset, snapToSpeech, type TInterval } from "@src/utils/word
 import { captionWordsOfVideo } from "@src/utils/wordTiming/captionWords";
 
 // Highlighting the word being said. Every source of word times is kept side by side so they can be compared in the
-// player (the Compare row of the Experiments tab); the highlight takes the one picked, or the most precise one that
+// player (the Compare sources row of the Subtitles tab); the highlight takes the one picked, or the most precise one that
 // has times for the cue.
 
 // The order "auto" tries them in: given by the video first, then recognized, then heard, then guessed

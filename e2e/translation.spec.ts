@@ -192,9 +192,9 @@ test.describe("translation", () => {
     expect(await playground.isPaused()).toBe(true);
   });
 
-  test("keeps playing under the pointer when auto stop is off", async ({ playground, page }) => {
-    await playground.changeSettings("Experiments", () =>
-      playground.settingsRow("Enable auto stop").locator(".es-switch").click(),
+  test("keeps playing under the pointer when pause on hover is off", async ({ playground, page }) => {
+    await playground.changeSettings("General", () =>
+      playground.settingsRow("Pause on hover").locator(".es-switch").click(),
     );
     await playground.play();
 

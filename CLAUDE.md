@@ -96,7 +96,7 @@ A search sheet in place of the settings panel finds subtitles for the video and 
 
 ### Spoken Word Highlight (experiment)
 
-The word being said lights up in the subtitles. Off by default; everything is in the Experiments tab, built to compare where word times come from and keep the best:
+The word being said lights up in the subtitles. Off by default; its rows are at the end of the Subtitles tab, tagged Experimental, built to compare where word times come from and keep the best:
 
 - Sources (`TWordTimingSource`, `src/models/spokenWord`): `file` (the subtitles' own times: YouTube's auto-generated json3 `segs`, kept as `words` relative to the cue in `src/streamings/youtube.ts`, and WebVTT `<00:00:01.500>` timestamps, `src/utils/wordTiming/fileWords.ts`), `captions` (the video's auto-generated track in the same language matched to the cues by words, `transfer.ts`), `yandex`, `whisper`, `aligned` (wav2vec2), `speech` (the estimate fitted into detected speech, `speech.ts`) and `estimate` (the line's words at the video's learned speaking rate, `estimate.ts`). "Best available" takes them in that order; a picked source leaves lines without its times unlit
 - Compare sources shows every source's times for the line on screen with the playhead and each one's average start error against the most precise available (`SpokenWordCompare.tsx`)
