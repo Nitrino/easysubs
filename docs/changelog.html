@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<title>Easysubs Changelog</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #f3f4f6;
+  --bg-2: #e9ebef;
+  --paper: #ffffff;
+  --ink: #0d0f12;
+  --ink-2: #3c414a;
+  --ink-3: #6b717c;
+  --line: #d9dce2;
+  --line-2: #c7cbd3;
+  --accent: #2753d6;
+  --accent-soft: #e3e9fb;
+  --night: #0b0c10;
+  --glass: rgba(14, 16, 22, 0.62);
+  --display: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gut: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+h2 { font-size: clamp(36px, 6vw, 72px); line-height: 1.02; }
+h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+p { margin: 0; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); max-width: 36ch; }
+.muted { color: var(--ink-3); }
+section { position: relative; }
+.sec { padding: clamp(96px, 14vw, 180px) 0; }
+.sec-head { display: grid; gap: 20px; margin-bottom: clamp(48px, 7vw, 88px); }
+.sec-head.center { text-align: center; justify-items: center; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(243, 244, 246, 0.78);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(13, 15, 18, 0.06);
+}
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 17px; }
+.brand img { width: 24px; height: 24px; border-radius: 6px; }
+.nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 14px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 24px; border-radius: 999px;
+  font: 600 16px/1 var(--display); letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.nav-cta { display: flex; gap: 8px; }
+.btn-xs { height: 32px; padding: 0 12px 0 10px; gap: 6px; font-size: 13px; }
+.btn-xs svg { width: 15px; height: 15px; }
+.btn svg { width: 18px; height: 18px; }
+
+
+.kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border-radius: 6px; font: 500 0.82em/1.5 var(--mono); text-align: center; background: var(--paper); box-shadow: inset 0 -1px 0 var(--line-2), 0 0 0 1px var(--line); color: var(--ink); }
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.oss-list a.author, footer a.author { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.oss-list a.author:hover, footer a.author:hover { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 980px) { .nav-links { display: none; } .nav-cta { margin-left: auto; } }
+.nav-links a[aria-current] { color: var(--ink); font-weight: 600; }
+.chero { padding: clamp(72px, 10vw, 128px) 0 clamp(40px, 6vw, 72px); }
+.chero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -0.045em; margin-top: 18px; }
+.chero .lede { margin-top: 22px; max-width: 46ch; }
+.v4 { background: var(--ink); color: #fff; border-radius: clamp(20px, 3vw, 32px); padding: clamp(32px, 6vw, 80px) clamp(20px, 5vw, 72px); position: relative; overflow: hidden; }
+.v4::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 70%; aspect-ratio: 1; background: radial-gradient(circle, rgba(39,83,214,.45), transparent 62%); pointer-events: none; }
+.v4-head { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; margin-bottom: clamp(40px, 6vw, 72px); }
+.v4-num { font-size: clamp(88px, 16vw, 200px); font-weight: 800; letter-spacing: -0.06em; line-height: .85; background: linear-gradient(180deg, #fff, #9fb4f5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.v4-head .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; background: #ffd84d; color: #1b1500; font: 600 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.v4-head p { color: rgba(255,255,255,.72); max-width: 38ch; font-size: clamp(17px, 1.5vw, 20px); margin-top: 14px; }
+.v4 .label { color: #9fb4f5; }
+.v4 .kbd { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.big { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
+.big + .big { margin-top: clamp(48px, 7vw, 96px); }
+.big:nth-child(even) { grid-template-columns: 1fr 1.35fr; }
+.big:nth-child(even) figure { order: 2; }
+figure { margin: 0; }
+.big img, .card img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 30px 60px -24px rgba(0,0,0,.7); }
+.big h3 { font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.035em; margin: 10px 0 14px; }
+.big p:not(.label), .card p { color: rgba(255,255,255,.74); font-size: 16px; }
+.cards { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 3vw, 40px) clamp(20px, 2.4vw, 32px); margin-top: clamp(64px, 9vw, 120px); padding-top: clamp(40px, 6vw, 72px); border-top: 1px solid rgba(255,255,255,.12); }
+.card figure { aspect-ratio: 16 / 10; display: block; background: rgba(255,255,255,.04); border-radius: 14px; overflow: hidden; margin-bottom: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.card figure img { width: 100%; height: 100%; border-radius: 0; box-shadow: none; object-fit: contain; }
+.card h3 { font-size: 20px; margin-bottom: 8px; }
+.also { position: relative; margin-top: clamp(56px, 8vw, 96px); padding-top: clamp(32px, 5vw, 56px); border-top: 1px solid rgba(255,255,255,.12); display: grid; grid-template-columns: 220px 1fr; gap: 24px; }
+.also ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 40px; }
+.also li { break-inside: avoid; padding: 10px 0 10px 22px; position: relative; color: rgba(255,255,255,.8); border-bottom: 1px solid rgba(255,255,255,.08); }
+.also li::before { content: ""; position: absolute; left: 0; top: 19px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.older { display: grid; grid-template-columns: 220px 1fr; gap: clamp(24px, 5vw, 80px); padding-top: clamp(72px, 10vw, 128px); padding-bottom: clamp(72px, 10vw, 128px); }
+.older h2 { font-size: clamp(28px, 3vw, 36px); position: sticky; top: 88px; align-self: start; }
+.ov { padding: 22px 0; border-top: 1px solid var(--line); max-width: 68ch; }
+.ov h3 { display: flex; gap: 14px; align-items: baseline; font-size: 18px; margin-bottom: 8px; }
+.ov h3 span { font-family: var(--mono); font-weight: 500; letter-spacing: 0; }
+.ov time { font: 400 13px/1 var(--mono); color: var(--ink-3); }
+.ov .ok { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 12px 0 6px; }
+.ov p, .ov li { color: var(--ink-2); font-size: 15px; }
+.ov ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .8s, transform .9s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+@media (max-width: 980px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .big, .big:nth-child(even) { grid-template-columns: 1fr; } .big:nth-child(even) figure { order: 0; } .cards { grid-template-columns: 1fr; } .also, .older { grid-template-columns: 1fr; } .also ul { columns: 1; } .older h2 { position: static; } }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="">Easysubs</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="./">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="changelog.html" aria-current="page">Changelog</a>
+      <a href="https://github.com/Nitrino/easysubs">Open source</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-xs" href="https://chrome.google.com/webstore/detail/easysubs/ocelmccppkcibiflhhepafdjjomimddf" aria-label="Add to Chrome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8 4.8 6.7M15 13.8l-4.1 7.1"/></svg>Chrome</a>
+      <a class="btn btn-ghost btn-xs" href="https://addons.mozilla.org/firefox/addon/easysubs/" aria-label="Add to Firefox"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M511.485,207.83c-0.149-4.707-10.306,22.244-10.711,17.619c-3.021-34.426-10.251-75.365-28.45-103.482 c1.014,5.525-2.582,10.542-5.575,15.052C424.72,60.698,343.521,8.981,250.235,8.981c-72.646,0-137.963,31.362-183.161,81.282 c-4.978-9.444-8.688-22.049-11.08-37.801c-17.838,17.488-26.707,48.39-26.604,92.791c-1.966,3.915-3.83,7.889-5.591,11.918 c-4.381,6.628-10.15,15.579-13.089,20.917C3.072,191.714,0.882,203.031,0.5,212.703c0.062-0.099,0.12-0.189,0.176-0.28 c0.065,2.001,0.326,3.932,0.843,5.736l5.295-4.312c-2.355,13.7-3.597,27.78-3.597,42.152 c0,136.425,110.593,247.019,247.019,247.019c0.391,0,0.779-0.013,1.169-0.015c0.517,0.003,1.031,0.015,1.548,0.015 c0.828,0,1.652-0.023,2.478-0.03c69.305-0.684,131.78-29.888,176.232-76.461c34.243-35.873,63.716-87.972,71.458-139.32 c1.825-12.113,3.616-18.271,4.755-34.171C508.503,244.273,511.749,216.195,511.485,207.83z M161.783,46.594 c28.005-11.845,57.765-17.851,88.453-17.851c30.688,0,60.448,6.006,88.452,17.851c10.745,4.545,21.049,9.882,30.883,15.958 c-18.2-4.293-39.017-6.815-62.39-7.5c12.562,2.506,23.224,5.621,31.837,9.574c13.293,5.867,22.031,13.412,26.112,22.39 c-12.339-2.272-23.471-1.434-33.291,2.396c70.398,27.772,103.808,60.82,99.971,99.008c-5.148-8.02-11.979-13.288-20.719-15.917 c10.782,41.903,11.863,76.5,3.125,103.799c-5.988-18.202-8.148-38.028-13.063-41.858c6.838,56.153-5.739,106.624-31.001,133.68 c4.786-16.521,6.708-30.044,5.62-40.708c-29.683,44.426-60.094,58.476-97.936,59.917c-14.956-0.128-29.088-2.392-42.375-6.71 c-0.137,0.005-0.272,0-0.407,0.005c0.131-0.005,0.262-0.009,0.394-0.013c-19.497-6.537-37.18-17.682-52.898-33.533 c24.564,2.046,46.958-2.21,66.679-12.187l32.327-20.964l-0.119-0.107c4.191-1.557,8.14-1.442,11.977,0.354 c7.898-1.077,10.643-5.268,8.013-12.327c-3.825-5.268-9.574-10.058-16.998-14.24c-16.165-8.392-33.045-7.076-50.643,4.059 c-16.765,9.463-32.925,9.102-48.608-0.961c-10.298-7.056-20.232-16.519-29.811-28.369l-3.834-5.624l14.727-19.755 c10.541,0.957,22.633,3.348,36.275,7.301c2.275-13.05-0.716-26.7-8.976-40.703c0-0.124,0-0.243,0-0.243 c12.813-11.854,24.187-20.471,33.878-25.98c4.315-2.276,10.298-17.956,5.992-20.594c-8.978,0.485-17.961-0.115-26.938-1.915 l-0.12,0.361c-3.715-1.077-8.381-4.311-14.13-9.82l-14.727-14.365c0,0-4.429-5.029-4.072-5.268 c2.034-10.897,5.392-20.232,10.178-28.257c0,0,15.083-17.356,28.62-26.457c-25.148,3.114-47.895,14.369-68.127,33.767 c-16.761-6.114-36.634-4.791-59.505,3.944l0.118-0.115c-1.72-0.789-3.37-1.758-4.954-2.896c3.142-3.557,6.392-7.036,9.771-10.415 C110.417,74.427,134.724,58.039,161.783,46.594z"/></svg>Firefox</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="chero"><div class="wrap">
+    <p class="label">Changelog</p>
+    <h1>What's new.</h1>
+    <p class="lede">Every version of Easysubs, from the latest to the first. Releases are also on <a href="https://github.com/Nitrino/easysubs/releases" style="color:var(--accent)">GitHub</a>.</p>
+  </div></section>
+  <div class="wrap">
+    <section class="v4" id="v4">
+      <div class="v4-head">
+        <div><span class="pill">Coming soon</span><div class="v4-num">v4.0</div></div>
+        <p>The biggest update since the rewrite. Easysubs now makes subtitles, keeps your words and translates on your device.</p>
+      </div>
+      <article class="big rv"><figure><img src="assets/s2-ai.webp" alt="Subtitles from set to AI subtitles, with the Whisper card and an AI-made line" loading="lazy"></figure><div class="t"><p class="label">01</p><h3>AI subtitles</h3><p>Videos without subtitles get them anyway. Whisper listens to the audio and writes the lines on your device, ahead of what's playing, so nothing leaves your computer.</p></div></article><article class="big rv"><figure><img src="assets/s5-saved.webp" alt="The Saved words sheet with Review, Export CSV and seven saved words" loading="lazy"></figure><div class="t"><p class="label">02</p><h3>Saved words, review and export</h3><p>Press + and the word is saved with the line you met it in. Review your words right in the extension, mark them known, and export them as CSV or import them back.</p></div></article><article class="big rv"><figure><img src="assets/s3-second.webp" alt="English subtitles with a Spanish second line" loading="lazy"></figure><div class="t"><p class="label">03</p><h3>A second subtitle line</h3><p>Your language under, above or on top of the original. It comes from the video's own tracks or is translated two minutes ahead. Blur it until you hover, hold <span class="kbd">R</span> to peek, <span class="kbd">V</span> to toggle.</p></div></article><article class="big rv"><figure><img src="assets/s4-find.webp" alt="The Find subtitles sheet with three releases of the episode" loading="lazy"></figure><div class="t"><p class="label">04</p><h3>Find subtitles online</h3><p>Search OpenSubtitles, Addic7ed, SubDL, SubSource and Jimaku without leaving the video. Auto-sync shifts the file up to ±60 s and fixes 25 ↔ 23.976 fps. Or drop your own .srt on the player.</p></div></article>
+      <div class="cards"><article class="card rv"><figure><img src="assets/faq-downloads.webp" alt="Translation on your device" loading="lazy"></figure><h3>Translation on your device</h3><p>Wiktionary dictionaries for 20 language pairs, Bergamot from Firefox Translations, Chrome's translator and your own Ollama model. A Downloaded sheet shows what's kept and frees space.</p></article><article class="card rv"><figure><img src="assets/s6-phrasal.webp" alt="Phrasal verbs and idioms" loading="lazy"></figure><h3>Phrasal verbs and idioms</h3><p>"pick up" and "look after" are found as one unit, even split apart, in 8 languages, with German and Dutch separable verbs.</p></article><article class="card rv"><figure><img src="assets/in-shift.webp" alt="Shift+click to translate words together" loading="lazy"></figure><h3>Shift+click to translate words together</h3><p>Pick any words of a line, side by side or not, and get them translated as one phrase.</p></article><article class="card rv"><figure><img src="assets/s3b-transcript.webp" alt="Transcript sidebar" loading="lazy"></figure><h3>Transcript sidebar</h3><p>Every line in both languages. Click one to jump there, search in either language. <span class="kbd">Shift</span> <span class="kbd">T</span>.</p></article><article class="card rv"><figure><img src="assets/faq-anki.webp" alt="Anki cards with the scene" loading="lazy"></figure><h3>Anki cards with the scene</h3><p>Cards get the line with the word in bold, its translation, the video frame, the line's audio and the source. Meeting the word again adds the new line to the card.</p></article><article class="card rv"><figure><img src="assets/s1-hover.webp" alt="A new look" loading="lazy"></figure><h3>A new look</h3><p>A redesign in a calm, modern style, with a narrower word popover and meanings lined up by part of speech.</p></article></div>
+      <div class="also"><p class="label">And also</p><ul><li>Shift the subtitle delay with <span class="kbd">G</span> and <span class="kbd">H</span></li><li>Pronunciation from Google, Youdao, Wiktionary or ChatGPT</li><li>Jellyfin support, on any server (thanks to rkdx7)</li><li>Fixed Netflix subtitle loading (thanks to svehr)</li><li>The spoken word lights up in the subtitles, as an experiment</li><li>An inflected form shows its own transcription, not its dictionary form's</li><li>A playground and tests for contributors</li></ul></div>
+    </section>
+  </div>
+  <div class="wrap older">
+    <h2>Earlier versions</h2>
+    <div>
+<div class="ov"><h3><span>v3.1.3</span><time>08.07.2026</time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix subtitles loading on kinopub</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.1.2</span><time>09.12.2025</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Update Kinopub integration to support new Vidstack video player</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.1.1</span><time>19.10.2025</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Rewrite youtube subtitles parsing</li>
+<li>Support new Youtube layout</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.1.0</span><time>31.07.2025</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Add ChatGPT translation service support</li>
+<li>Add DeepL translation service support</li>
+<li>Add Bing translation service support</li>
+<li>Add Yandex translation service support</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.0.3</span><time>09.01.2025</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Add save word button to main translation</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.0.2</span><time>13.08.2024</time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Remove unused cookies permission</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.0.1</span><time>12.08.2024</time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix LinguaLeo integration</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v3.0.0</span><time>25.06.2024</time></h3>
+<p><b>The new Easysubs chapter!</b></p>
+<p>It&#x27;s been a long journey of developing a new version and finally meet, a completely from scratch rewritten version. Hopefully all your favourite features are still in place and the annoying bugs are gone.</p>
+<p>P.S. v2.0 failed to reach release 😅</p>
+</div>
+<div class="ov"><h3><span>v1.5.7</span><time>25.05.2022</time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix kinopub cdn</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.6</span><time>11.09.2021</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Global code refactoring and update dependencies</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix work of the extension in Firefox 90+</li>
+<li>Fix work of the extension with Netflix after redesign</li>
+<li>Fix rewind with overlap subs and add disable rewind by subs config</li>
+<li>Fix response handler for add new word to puzzle-english.com service</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.5</span><time>17.04.2021</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Fixed kinopub support</li>
+<li>Improved multi-line translation</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.4</span><time>23.02.2021</time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Netflix: fix detect current video id</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.3</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Translations of one word should no longer cause errors related to rate limit</li>
+<li>Add more icon resolutions</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix UTF-8 characters for safari</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.2</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Fix full sub translation</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.1</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Fix single word translation. Full sub translation not working yet</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.5.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove google analytics</li>
+<li>Support Coursera</li>
+<li>Support Safari 13</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix settings selectors on Netflix</li>
+<li>Fix long subtitles overflow</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.4.3</span><time></time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix puzzle english and show service error</li>
+<li>Fix add words to lingualeo</li>
+<li>Fix Firefox selectors background color</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.4.2</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove Google Analytics from <code>content_security_policy</code></li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.4.1</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove Google Analytics collect data in Mozilla Firefox</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.4.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Make subtitles white on youtube. Thanks @xamgore</li>
+<li>Rewrite remote GA script to local ga-lite script</li>
+<li>Add privacy policy</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix Adguard block elements with *_right classes (#162)</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.3.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Add the ability to drag subtitles to any position on video</li>
+<li>Add subtitles backgrounds toggle to settings</li>
+<li>Add support youtube auto-translate subtitles</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix adding a word to lingualeo with new API</li>
+<li>Fix show youtube subs when disabled by default</li>
+<li>Fix CVE-2020-7598 and CVE-2019-20149</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.2.0</span><time></time></h3>
+<p>Starting from this version we support Chrome, Firefox, Opera and Yandex browsers.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Improve google analytics integration</li>
+<li>Support only google translation languages</li>
+<li>Support Firefox browser</li>
+<li>Support Opera browser</li>
+<li>Support Yandex browser</li>
+<li>Change <code>storage.sync</code> to <code>storage.local</code></li>
+<li>Remove options page</li>
+<li>Improve promotional image</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix translating from languages with special characters</li>
+<li>Fix small font-size in full screen on YouTube</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.1.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove contextMenus permissions and add all_urls</li>
+<li>Add Russian localization</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix icons border</li>
+<li>Fix subtitle rewind with overlapping subtitles</li>
+<li>Fix slice error when don&#x27;t have alternative translations</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.0.1</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Fix hosts permissions for non https urls</li>
+<li>Unification Easysubs spelling</li>
+<li>Fix youtube logo on landing for users with adblock</li>
+<li>Update extension description</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v1.0.0</span><time></time></h3>
+<p>Yippee! The long-awaited release.</p>
+<p>The basic set of features is completed and will continue to focus on improving stability and communicating with the community.</p>
+<p>The extension will be available soon in the chrome web store.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove <code>console.log</code> in production version</li>
+<li>Add stylization of scrollbar of alternative translations</li>
+<li>Remove activeTab permission</li>
+<li>Add project landing page</li>
+<li>Auto detect source language</li>
+<li>Close setting popup on outside click</li>
+<li>Add increase subs delay to 1 sec by press alt + click and 5 sec by press shift + click</li>
+<li>Add the ability to force rewind to subs even if they are further than 5 seconds</li>
+<li>Add production config</li>
+<li>Add support multiple subs at one time</li>
+<li>Improve readme and add Russian version</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix setting icon styles on netflix</li>
+<li>Fix subs delay freezes with frequent button presses</li>
+<li>Fix auto play after show full sentence translation</li>
+<li>Fix react state update on an unmounted component</li>
+<li>Fix rewind by 5 seconds if have a current sub</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.7.0</span><time></time></h3>
+<p>Additional subtitle features and general interface enhancements.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Add the ability to upload custom subtitles</li>
+<li>Add subtitles delay settings</li>
+<li>Add subtitles size settings</li>
+<li>Fix setting popup size and styles</li>
+<li>Fix subtitles responsive styles</li>
+<li>Add google analytics</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix rewinding after disable extension</li>
+<li>Fix closing popup translation of the full sentence after manually stopping the video</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.6.1</span><time></time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Remove jekyll config since it conflicts with chrome</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.6.0</span><time></time></h3>
+<p>The main functionality is implemented, ahead of the testing phase and bringing to production status.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Add global extension menu</li>
+<li>Improve settings styles</li>
+<li>Add ability to disable progress bar</li>
+<li>Disable auto playback after manually stopping the video</li>
+<li>Kinopub: fix styles after update video player</li>
+<li>Add translate word highlight</li>
+<li>Youtube: add support subtitle selection</li>
+<li>Netflix: add support subtitle selection</li>
+<li>Netflix: add the ability to rewind by subs</li>
+<li>Netflix: show all available audio tracks and subtitles regardless of region</li>
+<li>Netflix: load subtitles without reloading page</li>
+<li>Rewind by click on the subtitles progress bar</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Netflix: Fix freezes after rewind page</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.5.0</span><time></time></h3>
+<p>Global change: template rendering rewritten to React.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Remove Onvix. Service no longer works.</li>
+<li>Add support words learning services</li>
+<li>Add support Puzzle English learning service</li>
+<li>Add support LinguaLeo learning service</li>
+<li>Add support English With Fun</li>
+<li>Translate popup now appears near the word, and not on top of the subtitles</li>
+<li>Improve subtitles position</li>
+<li>Rewrite template rendering to React</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix frequency points are not always displayed on the right</li>
+<li>Fix blocks of different parts of speech may not be aligned evenly</li>
+<li>Fix impossible to move the cursor to the pop-up translation of a word from the second line</li>
+<li>Fix injecting js when supported service is not detected</li>
+<li>Kinopub: Fix start when player loads before extension</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.4.0</span><time></time></h3>
+<p>Global change of the extension initialization model. Now initialization occurs by sending custom events from services.</p>
+<p class="ok">Enhancements</p>
+<ul>
+<li>KinoPub: add support subtitle selection</li>
+<li>Add automatic reload Netflix video page for load subtitles</li>
+<li>Add enable/disable button to settings page</li>
+<li>Add settings page</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix Netflix movies subtitles</li>
+<li>Fix bug with subtitles containing <code>&lt;c&gt;</code> tag</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.3.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Fix styles for translate block with long text</li>
+<li>Don’t hide translate popup on mouseover</li>
+<li>Add Netflix base integration (only after refresh on video page and without rewind to sub)</li>
+<li>Increase font size in fullscreen</li>
+<li>Fix youtube fullscreen styles</li>
+<li>Add support [kino.watch](https://kino.watch)</li>
+<li>Rewind only 5 seconds if the next phrase is more than 5 seconds</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix youtube fullscreen styles</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.2.1</span><time></time></h3>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix styles sentence translation and subs wrap</li>
+<li>Fix bug with frequent translation requests</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.2.0</span><time></time></h3>
+<p class="ok">Enhancements</p>
+<ul>
+<li>Show alternative translations</li>
+<li>Add translate full sentence by click</li>
+<li>Load subtitles for Onvix films</li>
+<li>Add extension icon</li>
+</ul>
+<p class="ok">Bugs</p>
+<ul>
+<li>Fix long subtitles background</li>
+<li>Fix translation position with multiline subtitles</li>
+<li>Fix slow stop progress bar</li>
+<li>Fix error when trying to translate non-text symbols</li>
+<li>Fix hide translation when subtitle ended</li>
+</ul>
+</div>
+<div class="ov"><h3><span>v0.1.0</span><time></time></h3>
+<p>This is the first release and the beginning of a long journey.</p>
+<p>MVP is already working but may contain many bug and limitations.</p>
+<p class="ok">Features</p>
+<ul>
+<li>Support [onvix](http://onvix.co) serials</li>
+<li>Support Youtube videos and premium</li>
+<li>Word translation when cursor hover</li>
+<li>Rewind to previous and next sub</li>
+<li>Subtitles progress bar</li>
+</ul>
+<p class="ok">Limitations</p>
+<ul>
+<li>Support for translation only from English into Russian</li>
+<li>You must manually select the original soundtrack</li>
+<li>The extension cannot be turned off and shows endless loading of subtitles on other audio tracks</li>
+</ul>
+</div>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="">Easysubs</a>
+    <nav aria-label="Footer">
+      <a href="faq.html">FAQ</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://easysubs.cc/en/contact">Contact</a>
+      <a href="https://easysubs.cc/en/privacy-policy">Privacy</a>
+      <a href="https://github.com/Nitrino/easysubs">GitHub</a>
+      <a href="https://github.com/Nitrino/easysubs/releases">Releases</a>
+    </nav>
+    <span>© <a class="author" href="https://github.com/Nitrino">Petr Stepchenko</a> · MIT</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var els = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window)) { els.forEach(function (e) { e.classList.add("in"); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>

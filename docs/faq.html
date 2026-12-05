@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/logo-256.png">
+<title>Easysubs FAQ</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #f3f4f6;
+  --bg-2: #e9ebef;
+  --paper: #ffffff;
+  --ink: #0d0f12;
+  --ink-2: #3c414a;
+  --ink-3: #6b717c;
+  --line: #d9dce2;
+  --line-2: #c7cbd3;
+  --accent: #2753d6;
+  --accent-soft: #e3e9fb;
+  --night: #0b0c10;
+  --glass: rgba(14, 16, 22, 0.62);
+  --display: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gut: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+h2 { font-size: clamp(36px, 6vw, 72px); line-height: 1.02; }
+h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+p { margin: 0; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); max-width: 36ch; }
+.muted { color: var(--ink-3); }
+section { position: relative; }
+.sec { padding: clamp(96px, 14vw, 180px) 0; }
+.sec-head { display: grid; gap: 20px; margin-bottom: clamp(48px, 7vw, 88px); }
+.sec-head.center { text-align: center; justify-items: center; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(243, 244, 246, 0.78);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(13, 15, 18, 0.06);
+}
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 17px; }
+.brand img { width: 24px; height: 24px; border-radius: 6px; }
+.nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 14px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 24px; border-radius: 999px;
+  font: 600 16px/1 var(--display); letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.nav-cta { display: flex; gap: 8px; }
+.btn-xs { height: 32px; padding: 0 12px 0 10px; gap: 6px; font-size: 13px; }
+.btn-xs svg { width: 15px; height: 15px; }
+.btn svg { width: 18px; height: 18px; }
+
+
+.kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border-radius: 6px; font: 500 0.82em/1.5 var(--mono); text-align: center; background: var(--paper); box-shadow: inset 0 -1px 0 var(--line-2), 0 0 0 1px var(--line); color: var(--ink); }
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.oss-list a.author, footer a.author { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.oss-list a.author:hover, footer a.author:hover { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 980px) { .nav-links { display: none; } .nav-cta { margin-left: auto; } }
+.nav-links a[aria-current] { color: var(--ink); font-weight: 600; }
+.fhero { padding: clamp(72px, 10vw, 128px) 0 clamp(40px, 6vw, 64px); }
+.fhero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -0.045em; margin-top: 18px; }
+.fhero .lede { margin-top: 22px; max-width: 44ch; }
+.fhero a { color: var(--accent); }
+.fgrid { display: grid; grid-template-columns: 220px 1fr; gap: clamp(32px, 6vw, 88px); padding-bottom: clamp(80px, 10vw, 140px); }
+.toc { position: sticky; top: 88px; align-self: start; display: grid; gap: 2px; }
+.toc a { text-decoration: none; color: var(--ink-3); font-size: 14px; padding: 7px 12px; border-radius: 8px; transition: background .2s, color .2s; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(13,15,18,.06); font-weight: 600; }
+.fsec { scroll-margin-top: 80px; }
+.fsec + .fsec { margin-top: clamp(48px, 6vw, 72px); }
+.fsec h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.035em; margin-bottom: 18px; }
+.qs { background: var(--paper); border-radius: 18px; box-shadow: 0 0 0 1px rgba(13,15,18,.06), 0 20px 40px -28px rgba(13,15,18,.18); }
+details + details { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+summary::-webkit-details-marker { display: none; }
+summary i { position: relative; flex: none; width: 14px; height: 14px; }
+summary i::before, summary i::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--ink-3); transition: transform .3s; }
+summary i::after { transform: rotate(90deg); }
+details[open] summary i::after { transform: rotate(0); }
+summary:hover i::before, summary:hover i::after { background: var(--accent); }
+.a { padding: 0 24px 22px; color: var(--ink-2); font-size: 16px; max-width: 70ch; }
+.a p + p, .a ol + p { margin-top: 10px; }
+.a ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.a a { color: var(--accent); }
+.a .kbd { font-size: 13px; }
+.shot { margin: 18px 0 4px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--night); box-shadow: 0 0 0 1px rgba(13,15,18,.08), 0 18px 36px -22px rgba(13,15,18,.45); }
+.shot--panel { max-width: 380px; }
+.shot--line { max-width: 520px; }
+.shot--wide { max-width: 680px; }
+@media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } .toc { position: static; display: flex; flex-wrap: wrap; gap: 6px; } .toc a { background: var(--paper); box-shadow: 0 0 0 1px var(--line); } }
+@media (max-width: 640px) { summary { padding: 18px; font-size: 16px; } .a { padding: 0 18px 20px; } }
+
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="">Easysubs</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="./">Home</a>
+      <a href="faq.html" aria-current="page">FAQ</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/Nitrino/easysubs">Open source</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-xs" href="https://chrome.google.com/webstore/detail/easysubs/ocelmccppkcibiflhhepafdjjomimddf" aria-label="Add to Chrome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8 4.8 6.7M15 13.8l-4.1 7.1"/></svg>Chrome</a>
+      <a class="btn btn-ghost btn-xs" href="https://addons.mozilla.org/firefox/addon/easysubs/" aria-label="Add to Firefox"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M511.485,207.83c-0.149-4.707-10.306,22.244-10.711,17.619c-3.021-34.426-10.251-75.365-28.45-103.482 c1.014,5.525-2.582,10.542-5.575,15.052C424.72,60.698,343.521,8.981,250.235,8.981c-72.646,0-137.963,31.362-183.161,81.282 c-4.978-9.444-8.688-22.049-11.08-37.801c-17.838,17.488-26.707,48.39-26.604,92.791c-1.966,3.915-3.83,7.889-5.591,11.918 c-4.381,6.628-10.15,15.579-13.089,20.917C3.072,191.714,0.882,203.031,0.5,212.703c0.062-0.099,0.12-0.189,0.176-0.28 c0.065,2.001,0.326,3.932,0.843,5.736l5.295-4.312c-2.355,13.7-3.597,27.78-3.597,42.152 c0,136.425,110.593,247.019,247.019,247.019c0.391,0,0.779-0.013,1.169-0.015c0.517,0.003,1.031,0.015,1.548,0.015 c0.828,0,1.652-0.023,2.478-0.03c69.305-0.684,131.78-29.888,176.232-76.461c34.243-35.873,63.716-87.972,71.458-139.32 c1.825-12.113,3.616-18.271,4.755-34.171C508.503,244.273,511.749,216.195,511.485,207.83z M161.783,46.594 c28.005-11.845,57.765-17.851,88.453-17.851c30.688,0,60.448,6.006,88.452,17.851c10.745,4.545,21.049,9.882,30.883,15.958 c-18.2-4.293-39.017-6.815-62.39-7.5c12.562,2.506,23.224,5.621,31.837,9.574c13.293,5.867,22.031,13.412,26.112,22.39 c-12.339-2.272-23.471-1.434-33.291,2.396c70.398,27.772,103.808,60.82,99.971,99.008c-5.148-8.02-11.979-13.288-20.719-15.917 c10.782,41.903,11.863,76.5,3.125,103.799c-5.988-18.202-8.148-38.028-13.063-41.858c6.838,56.153-5.739,106.624-31.001,133.68 c4.786-16.521,6.708-30.044,5.62-40.708c-29.683,44.426-60.094,58.476-97.936,59.917c-14.956-0.128-29.088-2.392-42.375-6.71 c-0.137,0.005-0.272,0-0.407,0.005c0.131-0.005,0.262-0.009,0.394-0.013c-19.497-6.537-37.18-17.682-52.898-33.533 c24.564,2.046,46.958-2.21,66.679-12.187l32.327-20.964l-0.119-0.107c4.191-1.557,8.14-1.442,11.977,0.354 c7.898-1.077,10.643-5.268,8.013-12.327c-3.825-5.268-9.574-10.058-16.998-14.24c-16.165-8.392-33.045-7.076-50.643,4.059 c-16.765,9.463-32.925,9.102-48.608-0.961c-10.298-7.056-20.232-16.519-29.811-28.369l-3.834-5.624l14.727-19.755 c10.541,0.957,22.633,3.348,36.275,7.301c2.275-13.05-0.716-26.7-8.976-40.703c0-0.124,0-0.243,0-0.243 c12.813-11.854,24.187-20.471,33.878-25.98c4.315-2.276,10.298-17.956,5.992-20.594c-8.978,0.485-17.961-0.115-26.938-1.915 l-0.12,0.361c-3.715-1.077-8.381-4.311-14.13-9.82l-14.727-14.365c0,0-4.429-5.029-4.072-5.268 c2.034-10.897,5.392-20.232,10.178-28.257c0,0,15.083-17.356,28.62-26.457c-25.148,3.114-47.895,14.369-68.127,33.767 c-16.761-6.114-36.634-4.791-59.505,3.944l0.118-0.115c-1.72-0.789-3.37-1.758-4.954-2.896c3.142-3.557,6.392-7.036,9.771-10.415 C110.417,74.427,134.724,58.039,161.783,46.594z"/></svg>Firefox</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="fhero"><div class="wrap">
+    <p class="label">Help</p>
+    <h1>Questions and answers.</h1>
+    <p class="lede">How each part of Easysubs works. Can't find your answer? Ask in our <a href="https://t.me/easysubs_ext">Telegram chat</a>.</p>
+  </div></section>
+  <div class="wrap fgrid">
+    <nav class="toc" aria-label="FAQ sections"><a href="#start">Getting started</a><a href="#words">Hover a word</a><a href="#lines">Translate a whole line</a><a href="#ai">AI subtitles</a><a href="#device">Translation on your device</a><a href="#second">Second subtitle line</a><a href="#subs">Your subtitles</a><a href="#phrases">Phrasal verbs and selections</a><a href="#saved">Saving and exporting words</a><a href="#anki">Anki and learning services</a><a href="#services">Streaming services</a><a href="#help">Help</a></nav>
+    <div>
+<section class="fsec" id="start"><h2>Getting started</h2><div class="qs"><details><summary>What is Easysubs?<i aria-hidden="true"></i></summary><div class="a"><p>A free, open-source browser extension that helps you learn a language from the shows you already watch. It works inside the video player: hover a word to see what it means, click a line to translate it, and save the words you want to keep.</p></div></details><details><summary>Which sites does it work on?<i aria-hidden="true"></i></summary><div class="a"><p>YouTube, Netflix, Prime Video, Coursera, Udemy, Plex, Jellyfin, Kinopoisk, KinoPub and InOriginal. Netflix and the other paid services need your own subscription.</p></div></details><details><summary>Which browsers are supported?<i aria-hidden="true"></i></summary><div class="a"><p>Chrome, Firefox, Edge, Brave, Opera and Yandex Browser, on Windows, macOS and Linux.</p></div></details><details><summary>Is it really free?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. Easysubs is MIT licensed and every line of it is on <a href="https://github.com/Nitrino/easysubs">GitHub</a>. You don't need an account. Some optional services, like ChatGPT, use your own API key.</p></div></details><details><summary>How do I open the settings?<i aria-hidden="true"></i></summary><div class="a"><p>Click the <b>ES</b> icon in the player's controls. The panel has four tabs: General, Subtitles, Second line and Experiments.</p><figure class="shot shot--wide"><img src="assets/faq-settings.webp" alt="The settings panel open over the video, on the General tab" loading="lazy"></figure></div></details></div></section>
+<section class="fsec" id="words"><h2>Hover a word</h2><div class="qs"><details><summary>How do I translate a word?<i aria-hidden="true"></i></summary><div class="a"><p>Hover it in the subtitles. The video pauses and a popover shows the word's meanings with their parts of speech. Move the mouse away and the video plays on.</p><figure class="shot shot--wide"><img src="assets/s1-hover.webp" alt="Hovering train shows its Spanish meanings with parts of speech" loading="lazy"></figure></div></details><details><summary>Where do the meanings come from?<i aria-hidden="true"></i></summary><div class="a"><p>By default from a Wiktionary dictionary that's downloaded to your device, for 20 language pairs. Words it doesn't have go to your translation service. You can switch the source in the <b>Dictionary</b> row of the General tab: Wiktionary, Wiktionary + Bergamot, ChatGPT, Ollama, Google, DeepL, Bing, Yandex or Chrome.</p><figure class="shot shot--panel"><img src="assets/in-device.webp" alt="The Dictionary row set to Wiktionary (on device), with the English to Spanish dictionary on this device" loading="lazy"></figure></div></details><details><summary>Can I hear how a word sounds?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. Click the speaker icon in the popover. Pick the voice in the <b>Pronunciation</b> row: Google, Youdao, Wiktionary or ChatGPT.</p></div></details><details><summary>How do I look a word up somewhere else?<i aria-hidden="true"></i></summary><div class="a"><p>The popover has links to Cambridge, Forvo, Urban Dictionary and YouGlish.</p></div></details></div></section>
+<section class="fsec" id="lines"><h2>Translate a whole line</h2><div class="qs"><details><summary>How do I translate a sentence?<i aria-hidden="true"></i></summary><div class="a"><p>Click the subtitle line. Its translation appears right above it.</p><figure class="shot shot--line"><img src="assets/in-line.webp" alt="The line's Spanish translation shown above the subtitle" loading="lazy"></figure></div></details><details><summary>Which translators can I use?<i aria-hidden="true"></i></summary><div class="a"><p>Google, DeepL, ChatGPT, Bing, Yandex, Chrome's built-in translator, Bergamot and Ollama. Words and lines are separate rows, so you can mix them, for example the on-device dictionary for words and DeepL for lines.</p></div></details><details><summary>Do DeepL and ChatGPT need a key?<i aria-hidden="true"></i></summary><div class="a"><p>ChatGPT needs your own OpenAI API key, which the settings ask for when you pick it. DeepL works without a key but is slower and less reliable, so a free DeepL API key is recommended.</p></div></details></div></section>
+<section class="fsec" id="ai"><h2>AI subtitles</h2><div class="qs"><details><summary>What are AI subtitles?<i aria-hidden="true"></i></summary><div class="a"><p>Subtitles made from the video's audio by Whisper, a speech recognition model that runs in your browser. They're for videos that have no subtitles at all.</p></div></details><details><summary>How do I turn them on?<i aria-hidden="true"></i></summary><div class="a"><p>Open the settings, go to the <b>Subtitles</b> tab and pick <b>AI subtitles</b> in the <b>Subtitles from</b> row. Choose the language spoken in the video in the card that appears.</p><figure class="shot shot--wide"><img src="assets/s2-ai.webp" alt="Subtitles from set to AI subtitles, with the Whisper card and an AI-made line on screen" loading="lazy"></figure></div></details><details><summary>Why does it take a moment to start?<i aria-hidden="true"></i></summary><div class="a"><p>The speech model downloads the first time you use it, and the card shows its progress. After that it's kept on your device. Lines appear a little ahead of what's playing, and the card says how far it has got.</p></div></details><details><summary>Does my audio leave my computer?<i aria-hidden="true"></i></summary><div class="a"><p>No. Whisper runs on your device.</p></div></details><details><summary>It doesn't work on Netflix. Why?<i aria-hidden="true"></i></summary><div class="a"><p>Protected (DRM) video can't be read by the page. Use <b>Listen to this tab</b> in the extension's menu instead.</p></div></details></div></section>
+<section class="fsec" id="device"><h2>Translation on your device</h2><div class="qs"><details><summary>What runs offline?<i aria-hidden="true"></i></summary><div class="a"><p>The Wiktionary dictionaries, Bergamot (the engine behind Firefox Translations) and Chrome's built-in translator. Each downloads its files once, the first time a language pair needs them.</p></div></details><details><summary>Can I use my own model?<i aria-hidden="true"></i></summary><div class="a"><p>Yes, with Ollama. Pick Ollama as the translation service or dictionary and enter your server's address and model.</p></div></details><details><summary>How do I free up space?<i aria-hidden="true"></i></summary><div class="a"><p>Open the <b>Downloaded</b> row at the end of the General tab. It lists the dictionaries, translation models and speech models on your device, with their sizes, and lets you delete them. They download again when needed.</p><figure class="shot shot--panel"><img src="assets/faq-downloads.webp" alt="The Downloaded sheet listing a dictionary and two Bergamot models with their sizes" loading="lazy"></figure></div></details></div></section>
+<section class="fsec" id="second"><h2>Second subtitle line</h2><div class="qs"><details><summary>How do I show subtitles in two languages?<i aria-hidden="true"></i></summary><div class="a"><p>Open the <b>Second line</b> tab and pick your language. It shows under or above the subtitles, or in its own block at the top of the player.</p><figure class="shot shot--panel"><img src="assets/faq-second-tab.webp" alt="The Second line tab with Spanish picked, position, size and color" loading="lazy"></figure></div></details><details><summary>Where does the second line come from?<i aria-hidden="true"></i></summary><div class="a"><p>From the video's own subtitle track in that language when there is one, otherwise it's translated about two minutes ahead of what's playing.</p></div></details><details><summary>Can I hide it until I need it?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. Blur it until you hover or pause, hold <span class="kbd">R</span> to peek, and press <span class="kbd">V</span> to show or hide it for the current video.</p></div></details><details><summary>What is the transcript?<i aria-hidden="true"></i></summary><div class="a"><p>A sidebar with every line in both languages. Click a line to play from there, or search in either language. Open it with <span class="kbd">Shift</span> <span class="kbd">T</span> or the <b>Transcript</b> row of the General tab.</p><figure class="shot shot--panel"><img src="assets/in-transcript.webp" alt="The transcript sidebar with every line in English and Spanish" loading="lazy"></figure></div></details></div></section>
+<section class="fsec" id="subs"><h2>Your subtitles</h2><div class="qs"><details><summary>The video has no subtitles in my language. What can I do?<i aria-hidden="true"></i></summary><div class="a"><p>Search for them without leaving the video: in the <b>Subtitles</b> tab, open the <b>Subtitles from</b> row and choose to find subtitles online. Easysubs searches OpenSubtitles, Addic7ed and more, and syncs the file to the video automatically. Or use AI subtitles.</p><figure class="shot shot--wide"><img src="assets/s4-find.webp" alt="The Find subtitles sheet with three releases of the episode" loading="lazy"></figure></div></details><details><summary>Can I use my own subtitle file?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. Open an .srt, .vtt or .ass file from the settings, or drop it on the player. Hold <span class="kbd">Shift</span> while dropping to load it as the second line.</p></div></details><details><summary>The subtitles are early or late.<i aria-hidden="true"></i></summary><div class="a"><p>Press <span class="kbd">G</span> or <span class="kbd">H</span> to shift them while you watch, or use the delay buttons in the Subtitles tab.</p></div></details><details><summary>Can I change how subtitles look?<i aria-hidden="true"></i></summary><div class="a"><p>Yes: size, background, its opacity and position, in the Subtitles tab. You can also drag the subtitles where you like.</p><figure class="shot shot--panel"><img src="assets/in-custom.webp" alt="The Subtitles tab with size, background, opacity and delay" loading="lazy"></figure></div></details><details><summary>Which keyboard shortcuts are there?<i aria-hidden="true"></i></summary><div class="a"><p><span class="kbd">←</span> <span class="kbd">→</span> jump to the previous or next line, <span class="kbd">↓</span> repeats the line, <span class="kbd">G</span> <span class="kbd">H</span> shift the timing, <span class="kbd">R</span> <span class="kbd">V</span> peek at or toggle the second line, <span class="kbd">Shift</span> <span class="kbd">T</span> opens the transcript.</p></div></details><details><summary>Can the video pause after each line?<i aria-hidden="true"></i></summary><div class="a"><p>Yes, turn on auto pause in the settings. The progress bar under the player shows every line as a segment.</p></div></details></div></section>
+<section class="fsec" id="phrases"><h2>Phrasal verbs and selections</h2><div class="qs"><details><summary>How do phrasal verbs work?<i aria-hidden="true"></i></summary><div class="a"><p>Easysubs recognizes phrasal verbs, idioms and set phrases, like "pick up" or "look after", even when they're split ("pick the box up"). Hover any of their words to see the whole expression translated. It works in English, German, Spanish, French, Italian, Portuguese, Russian and Dutch.</p><figure class="shot shot--wide"><img src="assets/s6-phrasal.webp" alt="Hovering pick shows the phrasal verb pick up with its Russian meanings" loading="lazy"></figure></div></details><details><summary>How do I translate several words together?<i aria-hidden="true"></i></summary><div class="a"><p><span class="kbd">Shift</span>+click the words. They can be next to each other or not. Shift+click a word again to remove it, and a plain click starts over.</p><figure class="shot shot--line"><img src="assets/in-shift.webp" alt="Shift+click on grab and bag translates them together" loading="lazy"></figure></div></details></div></section>
+<section class="fsec" id="saved"><h2>Saving and exporting words</h2><div class="qs"><details><summary>How do I save a word?<i aria-hidden="true"></i></summary><div class="a"><p>Press <b>+</b> next to a meaning in the popover. The word is saved with the line you met it in and its translation.</p></div></details><details><summary>Where are my saved words?<i aria-hidden="true"></i></summary><div class="a"><p>In the settings' <b>Words</b> tab, under <b>Saved words</b>. There you can search them, review them and mark them as known.</p><figure class="shot shot--wide"><img src="assets/s5-saved.webp" alt="The Saved words sheet with Review, Export CSV and seven saved words" loading="lazy"></figure></div></details><details><summary>Can I export them?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. <b>Export CSV</b> gives you a file with each word, its translation, part of speech, the line and its source. <b>Import</b> reads such a file back.</p></div></details></div></section>
+<section class="fsec" id="anki"><h2>Anki and learning services</h2><div class="qs"><details><summary>How do I enable Anki?<i aria-hidden="true"></i></summary><div class="a"><ol><li>Install <a href="https://apps.ankiweb.net/#download">Anki</a> if you don't have it. It's free on Windows, macOS, Linux, iOS and Android.</li><li>Easysubs talks to Anki through the AnkiConnect add-on. In Anki, open <b>Tools → Add-ons → Get Add-ons</b>, enter <b>2055492159</b> and press OK.</li><li>Restart Anki when it asks.</li><li>On YouTube or another supported site, click the <b>ES</b> icon and pick <b>Anki</b> in the <b>Learning service</b> row.</li><li>Done. Press + in a word's popover and it goes to Anki. Keep Anki running in the background.</li></ol><p>Words go to the <b>Easysubs</b> deck, which is created automatically.</p><figure class="shot shot--panel"><img src="assets/faq-anki.webp" alt="Learning service set to Anki, with toggles for the line, its translation, the video frame and audio" loading="lazy"></figure></div></details><details><summary>What goes on an Anki card?<i aria-hidden="true"></i></summary><div class="a"><p>The word and its translation, plus, if you leave them on, the line with the word in bold, the line's translation, the video frame, the line's audio and a link back to where it's from. Meet the word again and the new line moves to the front of the card, while earlier lines become examples.</p></div></details><details><summary>Can I use LinguaLeo or Puzzle English?<i aria-hidden="true"></i></summary><div class="a"><p>Yes. Pick either one in the <b>Learning service</b> row and sign in to it on its website in the same browser.</p></div></details></div></section>
+<section class="fsec" id="services"><h2>Streaming services</h2><div class="qs"><details><summary>How do I enable Easysubs for my KinoPub domain or Jellyfin server?<i aria-hidden="true"></i></summary><div class="a"><p>Open the site with your own address, click the Easysubs icon in the browser's toolbar and choose <b>Enable on this site</b>. Reload the page and the extension runs there.</p></div></details></div></section>
+<section class="fsec" id="help"><h2>Help</h2><div class="qs"><details><summary>How do I report a bug or suggest a feature?<i aria-hidden="true"></i></summary><div class="a"><p>Write to our <a href="https://t.me/easysubs_ext">Telegram chat</a> or open one of the <a href="https://github.com/Nitrino/easysubs/issues">GitHub issues</a>. We'll do our best to help.</p></div></details></div></section>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="">Easysubs</a>
+    <nav aria-label="Footer">
+      <a href="faq.html">FAQ</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://easysubs.cc/en/contact">Contact</a>
+      <a href="https://easysubs.cc/en/privacy-policy">Privacy</a>
+      <a href="https://github.com/Nitrino/easysubs">GitHub</a>
+      <a href="https://github.com/Nitrino/easysubs/releases">Releases</a>
+    </nav>
+    <span>© <a class="author" href="https://github.com/Nitrino">Petr Stepchenko</a> · MIT</span>
+  </div>
+</footer>
+<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".toc a"));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    var y = window.scrollY + 140, on = 0;
+    secs.forEach(function (s, i) { if (s.offsetTop <= y) on = i; });
+    links.forEach(function (a, i) { a.classList.toggle("on", i === on); });
+  }
+  window.addEventListener("scroll", spy, { passive: true }); spy();
+  if (location.hash) { var t = document.querySelector(location.hash); if (t && t.tagName === "SECTION") { var d = t.querySelector("details"); if (d) d.open = true; } }
+})();
+</script>
+</body>
+</html>

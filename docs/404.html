@@ -1,1 +1,209 @@
-<meta charSet="utf-8"/><link rel="preload" href="/_next/static/chunks/webpack-53dcad8618f1d1a1.js" as="script"/><link rel="preload" href="/_next/static/chunks/fd9d1056-bf9ff8e992eb2fee.js" as="script"/><link rel="preload" href="/_next/static/chunks/596-5bc81d6cf860ad3e.js" as="script"/><link rel="preload" href="/_next/static/chunks/main-app-eb2f033cf687bb2f.js" as="script"/><meta name="robots" content="noindex"/><meta name="viewport" content="width=device-width, initial-scale=1"/><div>Custom 404 Page</div><script src="/_next/static/chunks/webpack-53dcad8618f1d1a1.js" async=""></script><script src="/_next/static/chunks/fd9d1056-bf9ff8e992eb2fee.js" async=""></script><script src="/_next/static/chunks/596-5bc81d6cf860ad3e.js" async=""></script><script src="/_next/static/chunks/main-app-eb2f033cf687bb2f.js" async=""></script><script>(self.__next_f=self.__next_f||[]).push([0])</script><script>self.__next_f.push([1,"0:\"$L1\"\n"])</script><script>self.__next_f.push([1,"2:I{\"id\":7948,\"chunks\":[\"272:static/chunks/webpack-53dcad8618f1d1a1.js\",\"971:static/chunks/fd9d1056-bf9ff8e992eb2fee.js\",\"596:static/chunks/596-5bc81d6cf860ad3e.js\"],\"name\":\"default\",\"async\":false}\n4:I{\"id\":6628,\"chunks\":[\"272:static/chunks/webpack-53dcad8618f1d1a1.js\",\"971:static/chunks/fd9d1056-bf9ff8e992eb2fee.js\",\"596:static/chunks/596-5bc81d6cf860ad3e.js\"],\"name\":\"GlobalError\",\"async\":false}\n1:[[],[\"$\",\"$L2\",null,{\"buildId\":\"MKP2gojmGq80LoKnVgkfp\",\"assetPrefix\":\"\",\"initialCanonicalUrl\":\"/_not-found/\",\""])</script><script>self.__next_f.push([1,"initialTree\":[\"\",{\"children\":[\"not-found\",{}]},\"$undefined\",\"$undefined\",true],\"initialHead\":\"$L3\",\"globalErrorComponent\":\"$4\",\"children\":[[[\"$\",\"meta\",null,{\"name\":\"robots\",\"content\":\"noindex\"}],false,[],[\"$\",\"div\",null,{\"children\":\"Custom 404 Page\"}]],null]}]]\n"])</script><script>self.__next_f.push([1,"3:[[\"$\",\"meta\",\"0\",{\"charSet\":\"utf-8\"}],[\"$\",\"meta\",\"1\",{\"name\":\"viewport\",\"content\":\"width=device-width, initial-scale=1\"}]]\n"])</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/logo-256.png">
+<title>Page not found · Easysubs</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
+
+:root {
+  --bg: #f3f4f6;
+  --bg-2: #e9ebef;
+  --paper: #ffffff;
+  --ink: #0d0f12;
+  --ink-2: #3c414a;
+  --ink-3: #6b717c;
+  --line: #d9dce2;
+  --line-2: #c7cbd3;
+  --accent: #2753d6;
+  --accent-soft: #e3e9fb;
+  --night: #0b0c10;
+  --glass: rgba(14, 16, 22, 0.62);
+  --display: "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gut: clamp(16px, 4vw, 48px);
+  --max: 1200px;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+.label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.035em; margin: 0; }
+h2 { font-size: clamp(36px, 6vw, 72px); line-height: 1.02; }
+h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+p { margin: 0; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--ink-2); max-width: 36ch; }
+.muted { color: var(--ink-3); }
+section { position: relative; }
+.sec { padding: clamp(96px, 14vw, 180px) 0; }
+.sec-head { display: grid; gap: 20px; margin-bottom: clamp(48px, 7vw, 88px); }
+.sec-head.center { text-align: center; justify-items: center; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(243, 244, 246, 0.78);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom: 1px solid rgba(13, 15, 18, 0.06);
+}
+.nav .wrap { display: flex; align-items: center; gap: 28px; height: 56px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; font-size: 17px; }
+.brand img { width: 24px; height: 24px; border-radius: 6px; }
+.nav-links { display: flex; gap: 24px; margin-left: auto; font-size: 14px; color: var(--ink-2); }
+.nav-links a { text-decoration: none; }
+.nav-links a:hover { color: var(--ink); }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 48px; padding: 0 24px; border-radius: 999px;
+  font: 600 16px/1 var(--display); letter-spacing: -0.01em;
+  text-decoration: none; white-space: nowrap;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); }
+.btn-ghost { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-2); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); }
+.btn-sm { height: 36px; padding: 0 16px; font-size: 14px; }
+.nav-cta { display: flex; gap: 8px; }
+.btn-xs { height: 32px; padding: 0 12px 0 10px; gap: 6px; font-size: 13px; }
+.btn-xs svg { width: 15px; height: 15px; }
+.btn svg { width: 18px; height: 18px; }
+
+
+.kbd { display: inline-block; min-width: 1.7em; padding: 1px 6px; border-radius: 6px; font: 500 0.82em/1.5 var(--mono); text-align: center; background: var(--paper); box-shadow: inset 0 -1px 0 var(--line-2), 0 0 0 1px var(--line); color: var(--ink); }
+/* ---------- footer ---------- */
+footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14px; color: var(--ink-3); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: center; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--ink); }
+.oss-list a.author, footer a.author { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.oss-list a.author:hover, footer a.author:hover { color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 980px) { .nav-links { display: none; } .nav-cta { margin-left: auto; } }
+.nav-links a[aria-current] { color: var(--ink); font-weight: 600; }
+.fhero { padding: clamp(72px, 10vw, 128px) 0 clamp(40px, 6vw, 64px); }
+.fhero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -0.045em; margin-top: 18px; }
+.fhero .lede { margin-top: 22px; max-width: 44ch; }
+.fhero a { color: var(--accent); }
+.fgrid { display: grid; grid-template-columns: 220px 1fr; gap: clamp(32px, 6vw, 88px); padding-bottom: clamp(80px, 10vw, 140px); }
+.toc { position: sticky; top: 88px; align-self: start; display: grid; gap: 2px; }
+.toc a { text-decoration: none; color: var(--ink-3); font-size: 14px; padding: 7px 12px; border-radius: 8px; transition: background .2s, color .2s; }
+.toc a:hover { color: var(--ink); }
+.toc a.on { color: var(--ink); background: var(--paper); box-shadow: 0 0 0 1px rgba(13,15,18,.06); font-weight: 600; }
+.fsec { scroll-margin-top: 80px; }
+.fsec + .fsec { margin-top: clamp(48px, 6vw, 72px); }
+.fsec h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.035em; margin-bottom: 18px; }
+.qs { background: var(--paper); border-radius: 18px; box-shadow: 0 0 0 1px rgba(13,15,18,.06), 0 20px 40px -28px rgba(13,15,18,.18); }
+details + details { border-top: 1px solid var(--line); }
+summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 24px; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
+summary::-webkit-details-marker { display: none; }
+summary i { position: relative; flex: none; width: 14px; height: 14px; }
+summary i::before, summary i::after { content: ""; position: absolute; left: 0; top: 6px; width: 14px; height: 2px; border-radius: 2px; background: var(--ink-3); transition: transform .3s; }
+summary i::after { transform: rotate(90deg); }
+details[open] summary i::after { transform: rotate(0); }
+summary:hover i::before, summary:hover i::after { background: var(--accent); }
+.a { padding: 0 24px 22px; color: var(--ink-2); font-size: 16px; max-width: 70ch; }
+.a p + p, .a ol + p { margin-top: 10px; }
+.a ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.a a { color: var(--accent); }
+.a .kbd { font-size: 13px; }
+.shot { margin: 18px 0 4px; }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; background: var(--night); box-shadow: 0 0 0 1px rgba(13,15,18,.08), 0 18px 36px -22px rgba(13,15,18,.45); }
+.shot--panel { max-width: 380px; }
+.shot--line { max-width: 520px; }
+.shot--wide { max-width: 680px; }
+@media (max-width: 860px) { .fgrid { grid-template-columns: 1fr; } .toc { position: static; display: flex; flex-wrap: wrap; gap: 6px; } .toc a { background: var(--paper); box-shadow: 0 0 0 1px var(--line); } }
+@media (max-width: 640px) { summary { padding: 18px; font-size: 16px; } .a { padding: 0 18px 20px; } }
+
+
+/* ---------- page ---------- */
+.fhero { padding: clamp(72px, 10vw, 128px) 0 clamp(40px, 6vw, 64px); }
+.fhero h1 { font-size: clamp(44px, 7vw, 88px); line-height: 1; letter-spacing: -0.045em; margin-top: 18px; }
+.fhero .lede { margin-top: 22px; max-width: 52ch; }
+.fhero a { color: var(--accent); }
+.doc { background: var(--paper); border-radius: 18px; box-shadow: 0 0 0 1px rgba(13,15,18,.06), 0 20px 40px -28px rgba(13,15,18,.18); padding: clamp(24px, 4vw, 48px); margin-bottom: clamp(72px, 10vw, 120px); color: var(--ink-2); font-size: 16px; }
+.doc > * { max-width: 72ch; }
+.doc h2 { font-size: clamp(24px, 2.6vw, 30px); color: var(--ink); margin: 40px 0 14px; letter-spacing: -0.03em; }
+.doc h3 { font-size: 18px; color: var(--ink); margin: 26px 0 10px; }
+.doc h2:first-child { margin-top: 0; }
+.doc p + p, .doc ul + p, .doc p + ul { margin-top: 10px; }
+.doc ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.doc a { color: var(--accent); }
+.doc iframe { display: block; width: 100%; max-width: none; height: 905px; border: 0; }
+.doc.form { padding: clamp(12px, 2vw, 24px); }
+</style>
+<script>
+(function () {
+  var langs = ["ar","bg","cs","da","de","el","en","es","et","fa","fi","fr","he","hi","hu","id","it","ja","ko","lt","lv","nb","nl","pl","pt","pt-BR","ro","ru","sk","sl","sv","th","tr","uk","vi","zh-CN"];
+  var parts = location.pathname.replace(/\/index\.html$/, "").split("/").filter(Boolean);
+  if (parts.length && langs.indexOf(parts[0]) >= 0) parts.shift();
+  var page = parts.join("/");
+  var map = { "": "/", "faq": "/faq.html", "onboarding": "/faq.html#start", "privacy-policy": "/en/privacy-policy/", "contact": "/en/contact/" };
+  if (Object.prototype.hasOwnProperty.call(map, page) && location.pathname !== "/") location.replace(map[page]);
+})();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Easysubs</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="/">Home</a>
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="https://github.com/Nitrino/easysubs">Open source</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary btn-xs" href="https://chrome.google.com/webstore/detail/easysubs/ocelmccppkcibiflhhepafdjjomimddf" aria-label="Add to Chrome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.2M8.9 13.8 4.8 6.7M15 13.8l-4.1 7.1"/></svg>Chrome</a>
+      <a class="btn btn-ghost btn-xs" href="https://addons.mozilla.org/firefox/addon/easysubs/" aria-label="Add to Firefox"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M511.485,207.83c-0.149-4.707-10.306,22.244-10.711,17.619c-3.021-34.426-10.251-75.365-28.45-103.482 c1.014,5.525-2.582,10.542-5.575,15.052C424.72,60.698,343.521,8.981,250.235,8.981c-72.646,0-137.963,31.362-183.161,81.282 c-4.978-9.444-8.688-22.049-11.08-37.801c-17.838,17.488-26.707,48.39-26.604,92.791c-1.966,3.915-3.83,7.889-5.591,11.918 c-4.381,6.628-10.15,15.579-13.089,20.917C3.072,191.714,0.882,203.031,0.5,212.703c0.062-0.099,0.12-0.189,0.176-0.28 c0.065,2.001,0.326,3.932,0.843,5.736l5.295-4.312c-2.355,13.7-3.597,27.78-3.597,42.152 c0,136.425,110.593,247.019,247.019,247.019c0.391,0,0.779-0.013,1.169-0.015c0.517,0.003,1.031,0.015,1.548,0.015 c0.828,0,1.652-0.023,2.478-0.03c69.305-0.684,131.78-29.888,176.232-76.461c34.243-35.873,63.716-87.972,71.458-139.32 c1.825-12.113,3.616-18.271,4.755-34.171C508.503,244.273,511.749,216.195,511.485,207.83z M161.783,46.594 c28.005-11.845,57.765-17.851,88.453-17.851c30.688,0,60.448,6.006,88.452,17.851c10.745,4.545,21.049,9.882,30.883,15.958 c-18.2-4.293-39.017-6.815-62.39-7.5c12.562,2.506,23.224,5.621,31.837,9.574c13.293,5.867,22.031,13.412,26.112,22.39 c-12.339-2.272-23.471-1.434-33.291,2.396c70.398,27.772,103.808,60.82,99.971,99.008c-5.148-8.02-11.979-13.288-20.719-15.917 c10.782,41.903,11.863,76.5,3.125,103.799c-5.988-18.202-8.148-38.028-13.063-41.858c6.838,56.153-5.739,106.624-31.001,133.68 c4.786-16.521,6.708-30.044,5.62-40.708c-29.683,44.426-60.094,58.476-97.936,59.917c-14.956-0.128-29.088-2.392-42.375-6.71 c-0.137,0.005-0.272,0-0.407,0.005c0.131-0.005,0.262-0.009,0.394-0.013c-19.497-6.537-37.18-17.682-52.898-33.533 c24.564,2.046,46.958-2.21,66.679-12.187l32.327-20.964l-0.119-0.107c4.191-1.557,8.14-1.442,11.977,0.354 c7.898-1.077,10.643-5.268,8.013-12.327c-3.825-5.268-9.574-10.058-16.998-14.24c-16.165-8.392-33.045-7.076-50.643,4.059 c-16.765,9.463-32.925,9.102-48.608-0.961c-10.298-7.056-20.232-16.519-29.811-28.369l-3.834-5.624l14.727-19.755 c10.541,0.957,22.633,3.348,36.275,7.301c2.275-13.05-0.716-26.7-8.976-40.703c0-0.124,0-0.243,0-0.243 c12.813-11.854,24.187-20.471,33.878-25.98c4.315-2.276,10.298-17.956,5.992-20.594c-8.978,0.485-17.961-0.115-26.938-1.915 l-0.12,0.361c-3.715-1.077-8.381-4.311-14.13-9.82l-14.727-14.365c0,0-4.429-5.029-4.072-5.268 c2.034-10.897,5.392-20.232,10.178-28.257c0,0,15.083-17.356,28.62-26.457c-25.148,3.114-47.895,14.369-68.127,33.767 c-16.761-6.114-36.634-4.791-59.505,3.944l0.118-0.115c-1.72-0.789-3.37-1.758-4.954-2.896c3.142-3.557,6.392-7.036,9.771-10.415 C110.417,74.427,134.724,58.039,161.783,46.594z"/></svg>Firefox</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="fhero"><div class="wrap">
+    <p class="label">404</p>
+    <h1>Page not found.</h1>
+    <p class="lede">This page has moved or never existed. Try the <a href="/">home page</a> or the <a href="/faq.html">FAQ</a>.</p>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="">Easysubs</a>
+    <nav aria-label="Footer">
+      <a href="/faq.html">FAQ</a>
+      <a href="/changelog.html">Changelog</a>
+      <a href="/en/contact/">Contact</a>
+      <a href="/en/privacy-policy/">Privacy</a>
+      <a href="https://github.com/Nitrino/easysubs">GitHub</a>
+      <a href="https://github.com/Nitrino/easysubs/releases">Releases</a>
+    </nav>
+    <span>© <a class="author" href="https://github.com/Nitrino">Petr Stepchenko</a> · MIT</span>
+  </div>
+</footer>
+</body>
+</html>
