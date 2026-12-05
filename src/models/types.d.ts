@@ -6,6 +6,8 @@ export type TSubItem = {
   text: string;
   cleanedText: string;
   tag: "span" | "b" | "i" | "u";
+  // The color the subtitle file gives the word (<font color>, WebVTT's <c.yellow>)
+  color?: string;
   type: "word" | "phrasal-verb" | "punctuation";
 };
 

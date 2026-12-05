@@ -15,12 +15,13 @@ const cleanText = (text: string): string => {
 
 export const convertRawSubs = (rawSubs: Captions): TSub[] => {
   return rawSubs.map((sub, index) => {
-    const items: TSubItem[] = textToTaggedWords(sub.text).map(({ text, tag }) => {
+    const items: TSubItem[] = textToTaggedWords(sub.text).map(({ text, tag, color }) => {
       return {
         text: text,
         cleanedText: cleanWord(text),
         type: "word",
         tag: tag,
+        ...(color && { color }),
       };
     });
 
