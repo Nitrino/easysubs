@@ -6,6 +6,8 @@
 // arrow are siblings with their own backdrop filter, and only they fade in: an ancestor with
 // opacity < 1 would cut their backdrop off from the video.
 
+@use "sass:list";
+
 $es-arrow: 12px; // side of the rotated square
 $es-gap: 8px; // how far the arrow sticks out of the body
 
@@ -424,7 +426,7 @@ $es-gap: 8px; // how far the arrow sticks out of the body
   @for $i from 1 through 8 {
     span:nth-child(#{$i}) {
       transform: rotate(#{($i - 1) * 45}deg);
-      opacity: nth($opacities, $i);
+      opacity: list.nth($opacities, $i);
     }
   }
 }
