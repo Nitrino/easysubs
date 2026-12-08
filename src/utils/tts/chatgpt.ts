@@ -1,14 +1,14 @@
 import { encodeWav } from "@src/audio/wav";
 import { TSpeech, TSpeechRequest } from "./speech";
+import { resolveVoiceModel } from "./realtimeModels";
 
-// OpenAI shuts gpt-4o-mini-tts and /v1/audio/speech down on 6 January 2027 and names this Realtime model as its
-// replacement. It speaks only through the Realtime API: a session is opened, the text goes in as a message and the
-// audio comes back in pieces over a WebSocket.
-export const MODEL = "gpt-realtime-2.1-mini";
+// OpenAI shuts gpt-4o-mini-tts and /v1/audio/speech down on 6 January 2027 and names gpt-realtime-2.1-mini as its
+// replacement. Realtime models speak only through the Realtime API: a session is opened, the text goes in as a message
+// and the audio comes back in pieces over a WebSocket. Which model is in realtimeModels.ts.
 const VOICE = "marin";
 const SAMPLE_RATE = 24000;
 const CLIENT_SECRETS_URL = "https://api.openai.com/v1/realtime/client_secrets";
-const REALTIME_URL = `wss://api.openai.com/v1/realtime?model=${MODEL}`;
+const REALTIME_URL = "wss://api.openai.com/v1/realtime";
 const TIMEOUT_MS = 20000;
 
 // It's a conversational model: told it's a voice that reads, so "How are you?" is read and not answered
@@ -34,13 +34,13 @@ function languageName(lang: string) {
 const languageInstructions = (lang: string) =>
   `${INSTRUCTIONS} The text is in ${languageName(lang)}: pronounce it as a native ${languageName(lang)} speaker would.`;
 
-type TClientSecret = { key: string; value: string; expiresAt: number };
+type TClientSecret = { key: string; model: string; value: string; expiresAt: number };
 let clientSecret: TClientSecret | undefined;
 
 // A browser can't send the API key in a WebSocket's headers, so the key buys a short-lived client secret, as OpenAI
 // recommends for browsers. It opens any number of sessions until it expires, so one serves the words of 10 minutes.
-async function getClientSecret(apiKey: string) {
-  if (clientSecret?.key === apiKey && clientSecret.expiresAt - 30 > Date.now() / 1000) {
+async function getClientSecret(apiKey: string, model: string) {
+  if (clientSecret?.key === apiKey && clientSecret.model === model && clientSecret.expiresAt - 30 > Date.now() / 1000) {
     return clientSecret.value;
   }
   const response = await fetch(CLIENT_SECRETS_URL, {
@@ -50,7 +50,7 @@ async function getClientSecret(apiKey: string) {
       expires_after: { anchor: "created_at", seconds: 600 },
       session: {
         type: "realtime",
-        model: MODEL,
+        model,
         instructions: INSTRUCTIONS,
         output_modalities: ["audio"],
         reasoning: { effort: "minimal" },
@@ -68,7 +68,7 @@ async function getClientSecret(apiKey: string) {
   if (!response.ok || !data?.value) {
     throw new Error(`ChatGPT: ${data?.error?.message ?? `request failed with status ${response.status}`}`);
   }
-  clientSecret = { key: apiKey, value: data.value, expiresAt: data.expires_at ?? Date.now() / 1000 + 600 };
+  clientSecret = { key: apiKey, model, value: data.value, expiresAt: data.expires_at ?? Date.now() / 1000 + 600 };
   return clientSecret.value;
 }
 
@@ -79,9 +79,12 @@ export function forgetClientSecret() {
 type TSpoken = { chunks: string[]; transcript?: string };
 
 // One session per word: the text as the user's message, then the response's audio as base64 PCM deltas
-function speak(secret: string, text: string, lang: string) {
+function speak(secret: string, model: string, text: string, lang: string) {
   return new Promise<TSpoken>((resolve, reject) => {
-    const socket = new WebSocket(REALTIME_URL, ["realtime", `openai-insecure-api-key.${secret}`]);
+    const socket = new WebSocket(`${REALTIME_URL}?model=${encodeURIComponent(model)}`, [
+      "realtime",
+      `openai-insecure-api-key.${secret}`,
+    ]);
     const chunks: string[] = [];
     let transcript: string | undefined;
     let settled = false;
@@ -163,15 +166,16 @@ export function saidMoreThan(transcript: string, text: string) {
 }
 
 // OpenAI's Realtime voice with the user's key; told the language so it doesn't read a word with an English accent
-export async function fetchChatGPTSpeech({ text, lang, chatGPTApiKey }: TSpeechRequest): Promise<TSpeech> {
+export async function fetchChatGPTSpeech({ text, lang, chatGPTApiKey, voiceModel }: TSpeechRequest): Promise<TSpeech> {
   if (!chatGPTApiKey) {
     throw new Error("ChatGPT API key is required for pronunciation");
   }
 
-  const secret = await getClientSecret(chatGPTApiKey);
+  const model = await resolveVoiceModel(chatGPTApiKey, voiceModel);
+  const secret = await getClientSecret(chatGPTApiKey, model);
   let spoken: TSpoken;
   try {
-    spoken = await speak(secret, text, lang);
+    spoken = await speak(secret, model, text, lang);
   } catch (error) {
     // An expired or revoked secret fails the session: the next word asks for a new one
     forgetClientSecret();

@@ -5,6 +5,7 @@ import { fetchGoogleSpeech } from "./google";
 import { fetchYoudaoSpeech } from "./youdao";
 import { fetchWiktionarySpeech, rankRecording } from "./wiktionary";
 import { decodePcm, fetchChatGPTSpeech, forgetClientSecret, saidMoreThan, trimSilence } from "./chatgpt";
+import { fetchVoiceModels, forgetVoiceModels, resolveVoiceModel, voiceModels } from "./realtimeModels";
 import { fetchSpeech, toDataUrl } from ".";
 
 const WIKTIONARY_API = "https://en.wiktionary.org/w/api.php";
@@ -141,6 +142,10 @@ const pcm = (samples: number[]) => {
 // A second of silence, the word, half a second of silence
 const WORD = [...Array(24000).fill(0), ...Array(2400).fill(0.5), ...Array(12000).fill(0)];
 
+// The client secrets bought, leaving out the reads of the model list
+const secretRequests = (fetchMock: { mock: { calls: unknown[][] } }) =>
+  fetchMock.mock.calls.filter(([url]) => String(url) === CLIENT_SECRETS);
+
 const secretFor =
   (value = "ek_test") =>
   () =>
@@ -158,8 +163,13 @@ const speaking =
         ]
       : [];
 
+const MODELS_URL = "https://api.openai.com/v1/models";
+
 describe("ChatGPT pronunciation", () => {
-  beforeEach(() => forgetClientSecret());
+  beforeEach(() => {
+    forgetClientSecret();
+    forgetVoiceModels();
+  });
 
   it("buys a client secret for a Realtime session that only speaks", async () => {
     const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
@@ -167,7 +177,7 @@ describe("ChatGPT pronunciation", () => {
 
     await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
 
-    const [, init] = fetchMock.mock.calls[0];
+    const [, init] = secretRequests(fetchMock)[0] as [string, RequestInit];
     expect(init.method).toBe("POST");
     expect(init.headers).toMatchObject({ Authorization: "Bearer sk-test" });
     const { session } = JSON.parse(String(init.body));
@@ -213,6 +223,45 @@ describe("ChatGPT pronunciation", () => {
     expect(speech.data.byteLength).toBe(44 + (2400 + 2 * 1440) * 2);
   });
 
+  it("speaks with the newest mini model the key can use", async () => {
+    const fetchMock = stubFetch({
+      [MODELS_URL]: () =>
+        json({
+          data: [
+            { id: "gpt-realtime-mini", created: 1 },
+            { id: "gpt-realtime-3-mini", created: 3 },
+          ],
+        }),
+      [CLIENT_SECRETS]: secretFor(),
+    });
+    const sockets = stubWebSocket(speaking("hola"));
+
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test", voiceModel: "latest" });
+
+    expect(JSON.parse(String(fetchMock.mock.calls[1][1].body)).session.model).toBe("gpt-realtime-3-mini");
+    expect(sockets[0].url).toBe("wss://api.openai.com/v1/realtime?model=gpt-realtime-3-mini");
+  });
+
+  it("speaks with the model picked in the settings without reading the list", async () => {
+    const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    const sockets = stubWebSocket(speaking("hola"));
+
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test", voiceModel: "gpt-realtime-2.1" });
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(sockets[0].url).toBe("wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1");
+  });
+
+  it("buys a new client secret for another model", async () => {
+    const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket(speaking("hola"));
+
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test", voiceModel: "gpt-realtime-2.1" });
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test", voiceModel: "gpt-realtime-2" });
+
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
   it("keeps the client secret for the next words", async () => {
     const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
     const sockets = stubWebSocket(speaking("hola"));
@@ -220,7 +269,7 @@ describe("ChatGPT pronunciation", () => {
     await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
     await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
 
-    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(secretRequests(fetchMock)).toHaveLength(1);
     expect(sockets).toHaveLength(2);
   });
 
@@ -243,7 +292,7 @@ describe("ChatGPT pronunciation", () => {
       "ChatGPT: Client secret expired",
     );
     await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow();
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(secretRequests(fetchMock)).toHaveLength(2);
   });
 
   it("fails when the response doesn't complete", async () => {
@@ -300,6 +349,60 @@ describe("ChatGPT pronunciation", () => {
     const speech = await fetchSpeech({ text: "hola", language: "es", service: "chatgpt", chatGPTApiKey: "wrong" });
 
     expect(speech).toEqual({ audio: "data:audio/mpeg;base64,AQID", service: "google" });
+  });
+});
+
+describe("ChatGPT voice models", () => {
+  beforeEach(() => forgetVoiceModels());
+
+  it("lists the Realtime models that talk, newest first, and the newest mini one as the latest", () => {
+    expect(
+      voiceModels([
+        { id: "gpt-4o-mini-tts", created: 5 },
+        { id: "gpt-realtime-mini", created: 1 },
+        { id: "gpt-realtime-2.1-mini", created: 4 },
+        { id: "gpt-realtime-2.1-mini-2026-07-01", created: 4 },
+        { id: "gpt-realtime-2.1", created: 3 },
+        { id: "gpt-4o-transcribe", created: 6 },
+        { id: "gpt-realtime-transcribe", created: 6 },
+        { id: "gpt-4o-mini-realtime-preview", created: 0 },
+      ]),
+    ).toEqual({
+      models: [
+        "gpt-realtime-2.1-mini-2026-07-01",
+        "gpt-realtime-2.1-mini",
+        "gpt-realtime-2.1",
+        "gpt-realtime-mini",
+        "gpt-4o-mini-realtime-preview",
+      ],
+      latest: "gpt-realtime-2.1-mini",
+    });
+  });
+
+  it("takes OpenAI's named replacement when the list has no mini model", () => {
+    expect(voiceModels([{ id: "gpt-realtime-2.1", created: 3 }]).latest).toBe("gpt-realtime-2.1-mini");
+  });
+
+  it("reads the list once a day", async () => {
+    const fetchMock = stubFetch({ [MODELS_URL]: () => json({ data: [{ id: "gpt-realtime-2.1-mini", created: 4 }] }) });
+
+    await fetchVoiceModels("sk-test");
+    await fetchVoiceModels("sk-test");
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(fetchMock.mock.calls[0][1].headers).toMatchObject({ Authorization: "Bearer sk-test" });
+  });
+
+  it("explains a rejected key", async () => {
+    stubFetch({ [MODELS_URL]: () => json({}, 401) });
+
+    await expect(fetchVoiceModels("wrong")).rejects.toThrow("Invalid OpenAI API key");
+  });
+
+  it("falls back to the named replacement when the list can't be read", async () => {
+    stubFetch({ [MODELS_URL]: () => json({ error: { message: "Server error" } }, 500) });
+
+    await expect(resolveVoiceModel("sk-test", "latest")).resolves.toBe("gpt-realtime-2.1-mini");
   });
 });
 

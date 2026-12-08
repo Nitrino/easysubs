@@ -289,6 +289,50 @@ test.describe("pronunciation", () => {
     ]);
   });
 
+  test("lists OpenAI's voice models and speaks with the one picked", async ({ playground, page }) => {
+    await playground.openSettings("General");
+    await playground.choose("Pronunciation", "ChatGPT");
+    const modal = page.locator(".es-modal-content");
+    await modal.getByLabel("API Key:").fill("test-chatgpt-key");
+    await modal.getByRole("button", { name: "Save" }).click();
+
+    await expect(playground.settingsRow("Voice model")).toContainText("Latest");
+    await expect(playground.settingsPanel).toContainText("Speaks with gpt-realtime-2.1-mini");
+    expect(await playground.messages("chatGPTVoiceModels")).toEqual([
+      expect.objectContaining({ chatGPTApiKey: "test-chatgpt-key" }),
+    ]);
+    await playground.choose("Voice model", "gpt-realtime-2.1");
+    await playground.closeSettings();
+
+    await pronounce(playground);
+
+    await expect.poll(() => playground.played()).toHaveLength(1);
+    expect(await playground.messages("pronounce")).toEqual([
+      expect.objectContaining({ service: "chatgpt", voiceModel: "gpt-realtime-2.1" }),
+    ]);
+  });
+
+  test("warns when the picked voice model is gone", async ({ playground, page }) => {
+    await playground.openSettings("General");
+    await playground.choose("Pronunciation", "ChatGPT");
+    const modal = page.locator(".es-modal-content");
+    await modal.getByLabel("API Key:").fill("test-chatgpt-key");
+    await modal.getByRole("button", { name: "Save" }).click();
+    await playground.choose("Voice model", "gpt-realtime-mini");
+    await playground.closeSettings();
+    await playground.mockAnswer("chatGPTVoiceModels", {
+      models: ["gpt-realtime-3-mini"],
+      latest: "gpt-realtime-3-mini",
+    });
+
+    await playground.openSettings("General");
+
+    await expect(playground.settingsRow("Voice model")).toContainText("gpt-realtime-mini (not available)");
+    await expect(playground.settingsPanel).toContainText("Your key can't use gpt-realtime-mini");
+    await playground.choose("Voice model", "Latest (gpt-realtime-3-mini)");
+    await expect(playground.settingsPanel).not.toContainText("Your key can't use");
+  });
+
   test("plays a word again without fetching it again", async ({ playground }) => {
     await pronounce(playground);
     await expect.poll(() => playground.played()).toHaveLength(1);

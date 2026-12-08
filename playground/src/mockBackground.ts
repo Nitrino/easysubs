@@ -336,6 +336,11 @@ function handle(message: Message): unknown {
       return { status: true };
     case "pronounce":
       return { audio: toneWav(), service: message.service ?? "google" };
+    case "chatGPTVoiceModels":
+      return {
+        models: ["gpt-realtime-2.1-mini", "gpt-realtime-2.1", "gpt-realtime-2", "gpt-realtime-mini"],
+        latest: "gpt-realtime-2.1-mini",
+      };
     // Subtitles found online, see mockSubtitles.ts
     case "lookupTitle":
       return lookupTitle(message);

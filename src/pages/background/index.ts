@@ -24,6 +24,7 @@ import { bergamot, bergamotTranslate, resetBergamot } from "@src/bergamot/client
 import { deleteKeptFiles, keptFiles } from "@src/utils/onDeviceFiles";
 import { groupDownloads } from "@src/utils/downloads";
 import { ollamaModels, ollamaTranslate, ollamaWord } from "@src/utils/ollama";
+import { fetchVoiceModels } from "@src/utils/tts/realtimeModels";
 import { chatGPTWord } from "@src/utils/chatGPTWord";
 import { yandexWordTimes } from "@src/utils/yandexWordTimes";
 import { openAudioWorker, startTabCapture, stopTabCapture } from "./audio";
@@ -251,6 +252,11 @@ chrome.runtime.onMessage.addListener(function (message, _sender, sendResponse) {
       .catch((error: Error) => sendResponse({ error: error.message }));
   }
   // The user's Ollama (src/utils/ollama.ts)
+  if (message.type === "chatGPTVoiceModels") {
+    fetchVoiceModels(message.chatGPTApiKey)
+      .then((answer) => sendResponse(answer))
+      .catch((error: Error) => sendResponse({ error: error.message }));
+  }
   if (message.type === "ollamaModels") {
     ollamaModels(message.url)
       .then((models) => sendResponse({ models }))

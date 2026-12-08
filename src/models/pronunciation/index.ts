@@ -2,7 +2,7 @@ import { createEffect, createEvent, sample } from "effector";
 
 import { playAudio } from "@src/utils/playAudio";
 import { speak } from "@src/utils/speak";
-import { $chatGPTApiKey, $ttsService } from "../settings";
+import { $chatGPTApiKey, $chatGPTVoiceModel, $ttsService } from "../settings";
 import { $subsLanguage } from "../subs";
 import { TTtsService } from "../types";
 
@@ -11,6 +11,7 @@ type TPronounceRequest = {
   language: string;
   service: TTtsService;
   chatGPTApiKey: string;
+  voiceModel?: string;
 };
 
 type TPronounceResponse = { audio?: string; service?: string; error?: string } | undefined;
@@ -19,8 +20,8 @@ const CACHE_SIZE = 50;
 // Audio of the words pronounced lately, by service, language and text, so clicking the speaker again plays at once
 const cache = new Map<string, string>();
 
-async function fetchAudio({ text, language, service, chatGPTApiKey }: TPronounceRequest) {
-  const key = `${service}:${language}:${text}`;
+async function fetchAudio({ text, language, service, chatGPTApiKey, voiceModel }: TPronounceRequest) {
+  const key = `${service}:${service === "chatgpt" ? `${voiceModel}:` : ""}${language}:${text}`;
   if (cache.has(key)) return cache.get(key);
 
   const response: TPronounceResponse = await chrome.runtime.sendMessage({
@@ -29,6 +30,7 @@ async function fetchAudio({ text, language, service, chatGPTApiKey }: TPronounce
     language,
     service,
     chatGPTApiKey: service === "chatgpt" ? chatGPTApiKey : undefined,
+    voiceModel: service === "chatgpt" ? voiceModel : undefined,
   });
   if (!response?.audio) {
     console.error("Pronunciation failed:", response?.error);
@@ -59,7 +61,12 @@ export const pronounceFx = createEffect(async (request: TPronounceRequest) => {
 
 sample({
   clock: wordPronounced,
-  source: { service: $ttsService, language: $subsLanguage, chatGPTApiKey: $chatGPTApiKey },
+  source: {
+    service: $ttsService,
+    language: $subsLanguage,
+    chatGPTApiKey: $chatGPTApiKey,
+    voiceModel: $chatGPTVoiceModel,
+  },
   fn: (settings, text) => ({ ...settings, text }),
   target: pronounceFx,
 });
