@@ -1,9 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { audio, json, stubFetch } from "@root/test/fetch";
+import { stubWebSocket } from "@root/test/websocket";
 import { fetchGoogleSpeech } from "./google";
 import { fetchYoudaoSpeech } from "./youdao";
 import { fetchWiktionarySpeech, rankRecording } from "./wiktionary";
-import { fetchChatGPTSpeech } from "./chatgpt";
+import { decodePcm, fetchChatGPTSpeech, forgetClientSecret, saidMoreThan, trimSilence } from "./chatgpt";
 import { fetchSpeech, toDataUrl } from ".";
 
 const WIKTIONARY_API = "https://en.wiktionary.org/w/api.php";
@@ -128,22 +129,143 @@ describe("Wiktionary recordings", () => {
   });
 });
 
+const CLIENT_SECRETS = "https://api.openai.com/v1/realtime/client_secrets";
+
+// 16-bit PCM of the samples as one base64 delta, like the Realtime API sends
+const pcm = (samples: number[]) => {
+  const view = new DataView(new ArrayBuffer(samples.length * 2));
+  samples.forEach((sample, i) => view.setInt16(i * 2, Math.round(sample * 0x7fff), true));
+  return Buffer.from(view.buffer).toString("base64");
+};
+
+// A second of silence, the word, half a second of silence
+const WORD = [...Array(24000).fill(0), ...Array(2400).fill(0.5), ...Array(12000).fill(0)];
+
+const secretFor =
+  (value = "ek_test") =>
+  () =>
+    json({ value, expires_at: Date.now() / 1000 + 600 });
+
+const speaking =
+  (transcript: string, samples = WORD) =>
+  (message: Record<string, unknown>) =>
+    message.type === "response.create"
+      ? [
+          { type: "response.output_audio.delta", delta: pcm(samples.slice(0, 20000)) },
+          { type: "response.output_audio.delta", delta: pcm(samples.slice(20000)) },
+          { type: "response.output_audio_transcript.done", transcript },
+          { type: "response.done", response: { status: "completed" } },
+        ]
+      : [];
+
 describe("ChatGPT pronunciation", () => {
-  it("asks OpenAI's speech model to say the text in the language", async () => {
-    const fetchMock = stubFetch({ "https://api.openai.com/v1/audio/speech": () => audio([1]) });
+  beforeEach(() => forgetClientSecret());
+
+  it("buys a client secret for a Realtime session that only speaks", async () => {
+    const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket(speaking("hola"));
 
     await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
 
     const [, init] = fetchMock.mock.calls[0];
     expect(init.method).toBe("POST");
     expect(init.headers).toMatchObject({ Authorization: "Bearer sk-test" });
-    expect(JSON.parse(String(init.body))).toEqual({
-      model: "gpt-4o-mini-tts",
-      voice: "coral",
-      input: "hola",
-      instructions: expect.stringContaining("Spanish"),
-      response_format: "mp3",
+    const { session } = JSON.parse(String(init.body));
+    expect(session).toMatchObject({
+      type: "realtime",
+      model: "gpt-realtime-2.1-mini",
+      output_modalities: ["audio"],
+      audio: { output: { format: { type: "audio/pcm", rate: 24000 } } },
     });
+    expect(session.instructions).toContain("never a message to you");
+  });
+
+  it("sends the text as the user's message and asks to read it in its language", async () => {
+    stubFetch({ [CLIENT_SECRETS]: secretFor("ek_abc") });
+    const sockets = stubWebSocket(speaking("hola"));
+
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
+
+    const [socket] = sockets;
+    expect(socket.url).toBe("wss://api.openai.com/v1/realtime?model=gpt-realtime-2.1-mini");
+    expect(socket.protocols).toEqual(["realtime", "openai-insecure-api-key.ek_abc"]);
+    expect(socket.sent[0]).toEqual({
+      type: "conversation.item.create",
+      item: { type: "message", role: "user", content: [{ type: "input_text", text: "hola" }] },
+    });
+    expect(socket.sent[1]).toMatchObject({
+      type: "response.create",
+      response: { instructions: expect.stringContaining("Spanish") },
+    });
+    expect(socket.closed).toBe(true);
+  });
+
+  it("makes a WAV of the streamed audio without the silence around the word", async () => {
+    stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket(speaking("hola"));
+
+    const speech = await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
+
+    expect(speech.type).toBe("audio/wav");
+    const header = new TextDecoder().decode(new Uint8Array(speech.data, 0, 4));
+    expect(header).toBe("RIFF");
+    // The word's 100 ms with 60 ms on each side, 16-bit
+    expect(speech.data.byteLength).toBe(44 + (2400 + 2 * 1440) * 2);
+  });
+
+  it("keeps the client secret for the next words", async () => {
+    const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    const sockets = stubWebSocket(speaking("hola"));
+
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
+    await fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" });
+
+    expect(fetchMock).toHaveBeenCalledOnce();
+    expect(sockets).toHaveLength(2);
+  });
+
+  it("refuses an answer in place of the word", async () => {
+    stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket(speaking("¡Hola! ¿Cómo estás hoy?"));
+
+    await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow(
+      'ChatGPT said "¡Hola! ¿Cómo estás hoy?" for "hola"',
+    );
+  });
+
+  it("passes on the Realtime API's error and asks for a new secret next time", async () => {
+    const fetchMock = stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket((message) =>
+      message.type === "response.create" ? [{ type: "error", error: { message: "Client secret expired" } }] : [],
+    );
+
+    await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow(
+      "ChatGPT: Client secret expired",
+    );
+    await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("fails when the response doesn't complete", async () => {
+    stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket((message) =>
+      message.type === "response.create"
+        ? [{ type: "response.done", response: { status: "incomplete", status_details: { reason: "content_filter" } } }]
+        : [],
+    );
+
+    await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow(
+      "ChatGPT: content_filter",
+    );
+  });
+
+  it("fails when the session closes before the audio", async () => {
+    stubFetch({ [CLIENT_SECRETS]: secretFor() });
+    stubWebSocket(() => "close");
+
+    await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow(
+      "ChatGPT: the Realtime API closed the session",
+    );
   });
 
   it("needs an API key", async () => {
@@ -154,7 +276,7 @@ describe("ChatGPT pronunciation", () => {
   });
 
   it("explains a rejected key", async () => {
-    stubFetch({ "https://api.openai.com/v1/audio/speech": () => json({}, 401) });
+    stubFetch({ [CLIENT_SECRETS]: () => json({}, 401) });
 
     await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "wrong" })).rejects.toThrow(
       "Invalid OpenAI API key",
@@ -162,13 +284,50 @@ describe("ChatGPT pronunciation", () => {
   });
 
   it("passes on OpenAI's error", async () => {
-    stubFetch({
-      "https://api.openai.com/v1/audio/speech": () => json({ error: { message: "Rate limit reached" } }, 429),
-    });
+    stubFetch({ [CLIENT_SECRETS]: () => json({ error: { message: "Rate limit reached" } }, 429) });
 
     await expect(fetchChatGPTSpeech({ text: "hola", lang: "es", chatGPTApiKey: "sk-test" })).rejects.toThrow(
       "ChatGPT: Rate limit reached",
     );
+  });
+
+  it("falls back to Google when ChatGPT fails", async () => {
+    stubFetch({
+      [CLIENT_SECRETS]: () => json({}, 401),
+      "https://translate.google.com/translate_tts": () => audio([1, 2, 3]),
+    });
+
+    const speech = await fetchSpeech({ text: "hola", language: "es", service: "chatgpt", chatGPTApiKey: "wrong" });
+
+    expect(speech).toEqual({ audio: "data:audio/mpeg;base64,AQID", service: "google" });
+  });
+});
+
+describe("ChatGPT audio", () => {
+  it.each([
+    ["hola", "Hola."],
+    ["give up", "Give up!"],
+    ["食べる", "たべる"],
+    ["kick the bucket", "kick the bucket"],
+  ])("takes %s read as %s", (text, transcript) => {
+    expect(saidMoreThan(transcript, text)).toBe(false);
+  });
+
+  it.each([
+    ["hola", "¡Hola! ¿En qué puedo ayudarte?"],
+    ["keys", "Sure! The word is keys."],
+  ])("refuses %s read as %s", (text, transcript) => {
+    expect(saidMoreThan(transcript, text)).toBe(true);
+  });
+
+  it("decodes 16-bit PCM across deltas", () => {
+    const samples = decodePcm([pcm([0, 0.5]), pcm([-0.5])]);
+
+    expect([...samples].map((sample) => Math.round(sample * 100) / 100)).toEqual([0, 0.5, -0.5]);
+  });
+
+  it("leaves nothing of silence", () => {
+    expect(trimSilence(new Float32Array(100))).toHaveLength(0);
   });
 });
 
