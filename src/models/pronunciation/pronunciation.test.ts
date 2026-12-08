@@ -3,7 +3,7 @@ import { allSettled, fork } from "effector";
 import "@src/models/init";
 import { toneWav } from "@root/playground/src/mockBackground";
 import { wordPronounced } from ".";
-import { $chatGPTApiKey, $ttsService } from "../settings";
+import { $chatGPTApiKey, $chatGPTVoiceModel, $ttsService } from "../settings";
 import { $subsLanguage } from "../subs";
 import type { TTtsService } from "../types";
 import { playAudio } from "@src/utils/playAudio";
@@ -14,12 +14,19 @@ import { chromeMock, sentMessages } from "@root/test/chrome";
 vi.mock("@src/utils/playAudio", () => ({ playAudio: vi.fn() }));
 vi.mock("@src/utils/speak", () => ({ speak: vi.fn() }));
 
-const pronounce = async (text: string, service: TTtsService, language = "en", chatGPTApiKey = "") => {
+const pronounce = async (
+  text: string,
+  service: TTtsService,
+  language = "en",
+  chatGPTApiKey = "",
+  voiceModel = "latest",
+) => {
   const scope = fork({
     values: [
       [$ttsService, service],
       [$subsLanguage, language],
       [$chatGPTApiKey, chatGPTApiKey],
+      [$chatGPTVoiceModel, voiceModel],
     ],
   });
   await allSettled(wordPronounced, { scope, params: text });
@@ -43,8 +50,16 @@ describe("pronunciation", () => {
     await pronounce("door", "google", "en", "sk-test");
 
     expect(sentMessages("pronounce")).toEqual([
-      expect.objectContaining({ service: "chatgpt", chatGPTApiKey: "sk-test" }),
+      expect.objectContaining({ service: "chatgpt", chatGPTApiKey: "sk-test", voiceModel: "latest" }),
       { type: "pronounce", text: "door", language: "en", service: "google" },
+    ]);
+  });
+
+  it("asks ChatGPT for the voice model picked in the settings", async () => {
+    await pronounce("window", "chatgpt", "en", "sk-test", "gpt-realtime-2.1");
+
+    expect(sentMessages("pronounce")).toEqual([
+      expect.objectContaining({ service: "chatgpt", voiceModel: "gpt-realtime-2.1" }),
     ]);
   });
 

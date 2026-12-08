@@ -20,6 +20,7 @@ type TPronounceRequest = {
   language: string;
   service: TRemoteTtsService;
   chatGPTApiKey?: string;
+  voiceModel?: string;
 };
 
 // Messages are serialized as JSON, so the audio goes to the content script as a data: URL
@@ -33,12 +34,12 @@ export function toDataUrl({ type, data }: TSpeech) {
 }
 
 // The chosen service, then Google: Wiktionary has no recordings of many words and Youdao no voices for some languages
-export async function fetchSpeech({ text, language, service, chatGPTApiKey }: TPronounceRequest) {
+export async function fetchSpeech({ text, language, service, chatGPTApiKey, voiceModel }: TPronounceRequest) {
   const services = [...new Set([service in fetchers ? service : "google", "google"])] as TRemoteTtsService[];
   let lastError: unknown;
   for (const name of services) {
     try {
-      const speech = await fetchers[name]({ text, lang: language, chatGPTApiKey });
+      const speech = await fetchers[name]({ text, lang: language, chatGPTApiKey, voiceModel });
       return { audio: toDataUrl(speech), service: name };
     } catch (error) {
       lastError = error;

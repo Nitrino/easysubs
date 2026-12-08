@@ -112,6 +112,10 @@ export const $chatGPTModel = createSetting("chatGPTModel", "gpt-4o-mini", 379);
 export const chatGPTModelChanged = createEvent<string>();
 export const chatGPTModelChangeFx = createEffect<string, string>((value) => value);
 
+// The Realtime model ChatGPT pronounces with: "latest" takes the newest mini model (src/utils/tts/realtimeModels.ts)
+export const $chatGPTVoiceModel = createSetting("chatGPTVoiceModel", "latest");
+export const chatGPTVoiceModelChanged = createEvent<string>();
+
 export const $ttsService = createSetting<TTtsService>("ttsService", "google");
 export const ttsServiceChanged = createEvent<TTtsService>();
 export const ttsServiceChangeFx = createEffect<TTtsService, TTtsService>((value) => value);
@@ -345,6 +349,7 @@ $deeplApiKeyModalOpen.on(deeplApiKeyModalOpened, () => true);
 $deeplApiKeyModalOpen.on(deeplApiKeyModalClosed, () => false);
 $chatGPTApiKey.on(chatGPTApiKeyChangeFx.doneData, (_, key) => key);
 $chatGPTModel.on(chatGPTModelChangeFx.doneData, (_, model) => model);
+$chatGPTVoiceModel.on(chatGPTVoiceModelChanged, (_, model) => model.trim() || "latest");
 $chatGPTApiKeyModalOpen.on(chatGPTApiKeyModalOpened, () => true);
 $chatGPTApiKeyModalOpen.on(chatGPTApiKeyModalClosed, () => false);
 $subsFontSize.on(subsFontSizeChangeFx.doneData, (_, subsFontSize) => subsFontSize);

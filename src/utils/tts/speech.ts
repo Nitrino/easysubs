@@ -2,6 +2,8 @@ export type TSpeechRequest = {
   text: string;
   lang: string;
   chatGPTApiKey?: string;
+  // The Realtime model ChatGPT speaks with, "latest" or none for the newest mini one (realtimeModels.ts)
+  voiceModel?: string;
 };
 
 export type TSpeech = {
